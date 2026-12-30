@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'theme/app_tokens.dart';
 
 /// Audenic — premium local music & live online radio.
-const appName = 'AUDENIC';
+const appName = 'Audenic';
 const appTagline = 'Sound, elevated.';
 
 /// Wordmark used across the app: a gold "A" sound-wave glyph followed by the
