@@ -26,6 +26,18 @@ class VideoMetadata {
 
 typedef VideoMetadataProbe = Future<VideoMetadata?> Function(String path);
 
+class _VideoProbeCacheEntry {
+  const _VideoProbeCacheEntry({
+    required this.sizeBytes,
+    required this.modifiedUs,
+    required this.video,
+  });
+
+  final int sizeBytes;
+  final int modifiedUs;
+  final VideoShort? video;
+}
+
 /// Discovers local video files without mixing them into the audio index.
 /// Directory walking runs on a worker isolate; only changed files need a
 /// metadata probe, which keeps repeat scans cheap on high-end phones.
@@ -34,6 +46,7 @@ class VideoShortScanner {
     : _probe = probe ?? _probeVideo;
 
   final VideoMetadataProbe _probe;
+  final Map<String, _VideoProbeCacheEntry> _probeCache = {};
   static const MethodChannel _channel = MethodChannel(
     'com.audenic.player/media_scanner',
   );
@@ -198,6 +211,17 @@ class VideoShortScanner {
   ) async {
     final path = snapshot['path'] as String? ?? '';
     if (path.isEmpty) return null;
+    final modifiedUs = (snapshot['modifiedUs'] as num?)?.toInt() ?? 0;
+    final size = (snapshot['size'] as num?)?.toInt() ?? 0;
+    final cached = _probeCache[path];
+    if (cached != null &&
+        cached.sizeBytes == size &&
+        cached.modifiedUs == modifiedUs) {
+      // A cached null means a valid landscape/square video was already
+      // rejected, so repeat scans do not probe it again.
+      return cached.video;
+    }
+
     VideoMetadata? metadata;
     try {
       metadata = await _probe(path).timeout(const Duration(seconds: 6));
@@ -205,24 +229,35 @@ class VideoShortScanner {
       return null;
     }
     if (metadata == null || metadata.width <= 0 || metadata.height <= 0) {
+      // Do not cache transient decoder/probe failures; a later scan may retry.
       return null;
     }
-    // Square and landscape videos are intentionally excluded from Reels.
-    if (metadata.height <= metadata.width) return null;
-    final modifiedUs = (snapshot['modifiedUs'] as num?)?.toInt() ?? 0;
-    final size = (snapshot['size'] as num?)?.toInt() ?? 0;
-    return VideoShort(
-      id: VideoShort.hashPath(path),
-      filePath: path,
-      title: p.basenameWithoutExtension(path),
-      width: metadata.width,
-      height: metadata.height,
-      durationMs: metadata.durationMs,
-      fileSizeBytes: size,
-      scannedModifiedUs: modifiedUs,
-      dateAdded: DateTime.fromMillisecondsSinceEpoch(modifiedUs ~/ 1000),
-      folderPath: p.dirname(path),
+
+    // Square and landscape videos are intentionally excluded from Reels, but
+    // their valid metadata is cached to keep subsequent scans inexpensive.
+    final video = metadata.height <= metadata.width
+        ? null
+        : VideoShort(
+            id: VideoShort.hashPath(path),
+            filePath: path,
+            title: p.basenameWithoutExtension(path),
+            width: metadata.width,
+            height: metadata.height,
+            durationMs: metadata.durationMs,
+            fileSizeBytes: size,
+            scannedModifiedUs: modifiedUs,
+            dateAdded: DateTime.fromMillisecondsSinceEpoch(modifiedUs ~/ 1000),
+            folderPath: p.dirname(path),
+          );
+    _probeCache[path] = _VideoProbeCacheEntry(
+      sizeBytes: size,
+      modifiedUs: modifiedUs,
+      video: video,
     );
+    if (_probeCache.length > _maxFilesPerScan) {
+      _probeCache.remove(_probeCache.keys.first);
+    }
+    return video;
   }
 
   static Future<Map<String, Object?>?> _snapshotForFile(File file) async {

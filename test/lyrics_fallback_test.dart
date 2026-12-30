@@ -60,7 +60,7 @@ void main() {
 
     expect(responses, hasLength(2));
     expect(responses[0].raw, 'Public provider line');
-    expect(responses[1].raw, '[00:02.00]Genius synced line\n');
+    expect(responses[1].raw, '[00:02.00]Genius synced line');
     expect(responses[1].looksSynced, isTrue);
     expect(requests.map((uri) => uri.host).toSet(), {
       'api.lyrics.ovh',
