@@ -75,86 +75,86 @@ Future<void> showSleepTimerSheet(BuildContext context) {
       return BottomSheetSafeArea(
         child: SingleChildScrollView(
           child: Consumer<MusicController>(
-          builder: (context, controller, _) {
-            final remaining = controller.sleepRemaining;
-            String statusText = 'No active timer';
-            if (controller.sleepMode == SleepTimerMode.endOfTrack) {
-              statusText = 'Pauses at end of track';
-            } else if (remaining != null) {
-              final mm = remaining.inMinutes.toString().padLeft(2, '0');
-              final ss = (remaining.inSeconds % 60).toString().padLeft(2, '0');
-              statusText = '$mm:$ss remaining';
-            }
+            builder: (context, controller, _) {
+              final remaining = controller.sleepRemaining;
+              String statusText = 'No active timer';
+              if (controller.sleepMode == SleepTimerMode.endOfTrack) {
+                statusText = 'Pauses at end of track';
+              } else if (remaining != null) {
+                final mm = remaining.inMinutes.toString().padLeft(2, '0');
+                final ss = (remaining.inSeconds % 60).toString().padLeft(2, '0');
+                statusText = '$mm:$ss remaining';
+              }
 
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Sleep Timer',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: p.textPrimary,
-                        ),
-                      ),
-                      Text(
-                        statusText,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: p.textMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Divider(height: 1, color: p.border),
-                ...options.map((item) {
-                  final active = item.$3(controller);
-                  return InkWell(
-                    onTap: () {
-                      Navigator.pop(ctx);
-                      item.$2();
-                    },
-                    child: Container(
-                      height: 48,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      alignment: Alignment.centerLeft,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            item.$1,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight:
-                                  active ? FontWeight.w600 : FontWeight.w400,
-                              color: p.textPrimary,
-                            ),
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Sleep Timer',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: p.textPrimary,
                           ),
-                          if (active)
-                            Icon(
-                              Icons.check_rounded,
-                              size: 18,
-                              color: p.iconActive,
-                            ),
-                        ],
-                      ),
+                        ),
+                        Text(
+                          statusText,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: p.textMuted,
+                          ),
+                        ),
+                      ],
                     ),
-                  );
-                }),
-                const SizedBox(height: 8),
-              ],
-            );
-          },
+                  ),
+                  Divider(height: 1, color: p.border),
+                  ...options.map((item) {
+                    final active = item.$3(controller);
+                    return InkWell(
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        item.$2();
+                      },
+                      child: Container(
+                        height: 48,
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              item.$1,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight:
+                                    active ? FontWeight.w600 : FontWeight.w400,
+                                color: p.textPrimary,
+                              ),
+                            ),
+                            if (active)
+                              Icon(
+                                Icons.check_rounded,
+                                size: 18,
+                                color: p.iconActive,
+                              ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+                  const SizedBox(height: 8),
+                ],
+              );
+            },
+          ),
         ),
-      ),
       );
     },
   );
