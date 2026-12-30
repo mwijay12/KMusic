@@ -222,7 +222,7 @@ class RadioBrowserService {
     if (countryCode != null && countryCode.trim().isNotEmpty) {
       params['countrycode'] = countryCode.trim().toUpperCase();
     }
-    final decoded = await _getJson('/json/stations/search', params, useCache: false);
+    final decoded = await _getJson('/json/stations/search', params, false);
     return _parseStations(decoded);
   }
 
