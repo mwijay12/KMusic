@@ -29,14 +29,7 @@ jobs:
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Run widget and unit tests
-        shell: bash
-        run: |
-          set +e
-          flutter test --reporter expanded > test.log 2>&1
-          status=$?
-          cat test.log
-          node -e 'const fs = require("fs"); const text = fs.readFileSync("test.log", "utf8"); const lines = text.split(String.fromCharCode(10)); const keep = new Set(); lines.forEach((line, index) => { if (/✖|FAIL|\[E\]|Test failed|Expected:|Actual:|Which:|Exception/.test(line)) { for (let i = Math.max(0, index - 5); i < Math.min(lines.length, index + 80); i++) keep.add(i); } }); const selected = Buffer.from(lines.length && keep.size ? [...keep].sort((a, b) => a - b).map((i) => lines[i]).join(String.fromCharCode(10)) : text.slice(-6000)); const chunks = []; for (let i = 0; i < selected.length; i += 2400) chunks.push(selected.subarray(i, i + 2400).toString("base64")); chunks.forEach((chunk, index) => console.log(`::error::TEST_CHUNK:${index}:${chunks.length}:${chunk}`));'
-          exit "$status"
+        run: flutter test
 
       - name: Test Genius lyrics proxy
         run: npm test --prefix server
