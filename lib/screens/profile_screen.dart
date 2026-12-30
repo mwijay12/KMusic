@@ -90,7 +90,7 @@ class ProfileScreen extends StatelessWidget {
       useSafeArea: true,
       shape: RoundedRectangleBorder(
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(KazuPalette.radiusSheet),
+          top: Radius.circular(AudenicPalette.radiusSheet),
         ),
         side: BorderSide(color: p.border, width: 1),
       ),
@@ -203,7 +203,7 @@ class ProfileScreen extends StatelessWidget {
       useSafeArea: true,
       shape: RoundedRectangleBorder(
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(KazuPalette.radiusSheet),
+          top: Radius.circular(AudenicPalette.radiusSheet),
         ),
         side: BorderSide(color: p.border, width: 1),
       ),
@@ -627,7 +627,7 @@ class ProfileScreen extends StatelessWidget {
                                       ArtworkBox(
                                         artworkPath: item.artworkPath,
                                         size: 42,
-                                        radius: KazuPalette.radiusCompact,
+                                        radius: AudenicPalette.radiusCompact,
                                         iconSize: 18,
                                       ),
                                       const SizedBox(width: 12),
@@ -699,7 +699,7 @@ class ProfileScreen extends StatelessWidget {
                                       '${favorites.length} ${favorites.length == 1 ? 'track' : 'tracks'}',
                                   customArtwork: const LikedSongsArtwork(
                                     size: 112,
-                                    radius: KazuPalette.radiusCompact,
+                                    radius: AudenicPalette.radiusCompact,
                                   ),
                                   onTap: () => Navigator.push(
                                     context,
@@ -754,7 +754,7 @@ class ProfileScreen extends StatelessWidget {
 
   Widget _buildHeroHeader(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller, {
     required String displayName,
     required String archetype,
@@ -963,7 +963,7 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildSectionHeader(
-    KazuPalette p, {
+    AudenicPalette p, {
     required String title,
     String? actionLabel,
     VoidCallback? onAction,
@@ -987,7 +987,7 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildStatsGrid(
-    KazuPalette p, {
+    AudenicPalette p, {
     required bool wide,
     required ReplayStats stats,
   }) {
@@ -1033,7 +1033,7 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildLibraryDnaSection(
-    KazuPalette p, {
+    AudenicPalette p, {
     required int totalBytes,
     required int totalTracks,
     required int losslessCount,
@@ -1267,7 +1267,7 @@ class _ProfilePlaylistCard extends StatelessWidget {
                 ArtworkBox(
                   artworkPath: artworkPath,
                   size: 112,
-                  radius: KazuPalette.radiusCompact,
+                  radius: AudenicPalette.radiusCompact,
                   iconSize: 32,
                 ),
             const SizedBox(height: 6),
@@ -1324,7 +1324,7 @@ class _ProfileAvatarCircle extends StatelessWidget {
     return _buildFallback(p);
   }
 
-  Widget _buildFallback(KazuPalette p) {
+  Widget _buildFallback(AudenicPalette p) {
     final trimmed = userName.trim();
     final initial = trimmed.isNotEmpty ? trimmed[0].toUpperCase() : null;
 

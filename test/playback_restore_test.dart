@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:kazu_music/screens/search_screen.dart';
+import 'package:audenic/screens/search_screen.dart';
 
-import 'package:kazu_music/screens/home_screen.dart';
-import 'package:kazu_music/screens/playlist_detail_screen.dart';
+import 'package:audenic/screens/home_screen.dart';
+import 'package:audenic/screens/playlist_detail_screen.dart';
 
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:kazu_music/services/catalog_scan_service.dart';
+import 'package:audenic/services/catalog_scan_service.dart';
 
 import 'dart:io';
 
@@ -19,32 +19,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:kazu_music/main.dart' show KMusicApp, kAudioServiceConfig;
-import 'package:kazu_music/models/audio_track.dart';
-import 'package:kazu_music/models/listening_history.dart';
-import 'package:kazu_music/screens/album_detail_screen.dart';
-import 'package:kazu_music/screens/artist_detail_screen.dart';
-import 'package:kazu_music/screens/collection_detail_screen.dart';
-import 'package:kazu_music/screens/home_shell.dart';
-import 'package:kazu_music/widgets/mini_player.dart';
-import 'package:kazu_music/screens/library_screen.dart';
-import 'package:kazu_music/screens/listening_history_screen.dart';
-import 'package:kazu_music/screens/now_playing_screen.dart';
-import 'package:kazu_music/widgets/animated_artwork_canvas.dart';
-import 'package:kazu_music/widgets/synced_lyrics_view.dart';
-import 'package:kazu_music/screens/onboarding_screen.dart';
-import 'package:kazu_music/screens/settings_screen.dart';
-import 'package:kazu_music/screens/replay_screen.dart';
-import 'package:kazu_music/services/audio_handler.dart';
-import 'package:kazu_music/services/library_scanner.dart';
-import 'package:kazu_music/services/lyrics_service.dart';
-import 'package:kazu_music/services/storage_service.dart';
-import 'package:kazu_music/state/music_controller.dart';
-import 'package:kazu_music/theme/app_theme.dart';
-import 'package:kazu_music/theme/app_tokens.dart';
-import 'package:kazu_music/widgets/queue_sheet.dart';
-import 'package:kazu_music/widgets/track_tile.dart';
-import 'package:kazu_music/widgets/playback_buttons.dart';
+import 'package:audenic/main.dart' show AudenicApp, kAudioServiceConfig;
+import 'package:audenic/models/audio_track.dart';
+import 'package:audenic/models/listening_history.dart';
+import 'package:audenic/screens/album_detail_screen.dart';
+import 'package:audenic/screens/artist_detail_screen.dart';
+import 'package:audenic/screens/collection_detail_screen.dart';
+import 'package:audenic/screens/home_shell.dart';
+import 'package:audenic/widgets/mini_player.dart';
+import 'package:audenic/screens/library_screen.dart';
+import 'package:audenic/screens/listening_history_screen.dart';
+import 'package:audenic/screens/now_playing_screen.dart';
+import 'package:audenic/widgets/animated_artwork_canvas.dart';
+import 'package:audenic/widgets/synced_lyrics_view.dart';
+import 'package:audenic/screens/onboarding_screen.dart';
+import 'package:audenic/screens/settings_screen.dart';
+import 'package:audenic/screens/replay_screen.dart';
+import 'package:audenic/services/audio_handler.dart';
+import 'package:audenic/services/library_scanner.dart';
+import 'package:audenic/services/lyrics_service.dart';
+import 'package:audenic/services/storage_service.dart';
+import 'package:audenic/state/music_controller.dart';
+import 'package:audenic/state/radio_controller.dart';
+import 'package:audenic/theme/app_theme.dart';
+import 'package:audenic/theme/app_tokens.dart';
+import 'package:audenic/widgets/queue_sheet.dart';
+import 'package:audenic/widgets/track_tile.dart';
+import 'package:audenic/widgets/playback_buttons.dart';
 import 'package:path/path.dart' as p;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -283,7 +284,7 @@ void main() {
     () async {
       SharedPreferences.setMockInitialValues({});
       final directory = await Directory.systemTemp.createTemp(
-        'kmusic-scan-scope',
+        'audenic-scan-scope',
       );
       addTearDown(() => directory.delete(recursive: true));
       final storage = StorageService(
@@ -349,7 +350,7 @@ void main() {
         );
 
         final player = _LifecyclePlayer();
-        final handler = KazuAudioHandler(player: player);
+        final handler = AudenicAudioHandler(player: player);
         addTearDown(handler.disposeHandler);
         final track = AudioTrack(
           id: 'local',
@@ -414,7 +415,7 @@ void main() {
         final player = _LifecyclePlayer()
           ..stallAfterPreload = stalledVolume
           ..bufferAfterPreload = !stalledVolume;
-        final handler = KazuAudioHandler(
+        final handler = AudenicAudioHandler(
           player: player,
           startupCommandTimeout: const Duration(milliseconds: 40),
         );
@@ -464,7 +465,7 @@ void main() {
     bool genres = false,
   }) async {
     SharedPreferences.setMockInitialValues({});
-    final directory = await Directory.systemTemp.createTemp('kazu-restore-');
+    final directory = await Directory.systemTemp.createTemp('audenic-restore-');
     addTearDown(() => directory.delete(recursive: true));
     final storage = StorageService(
       await SharedPreferences.getInstance(),
@@ -711,7 +712,7 @@ void main() {
       ChangeNotifierProvider<MusicController>.value(
         value: controller,
         child: MaterialApp(
-          theme: buildKazuTheme(KazuPalette.amoledDark),
+          theme: buildAudenicTheme(AudenicPalette.amoledDark),
           home: const Scaffold(body: SearchScreen()),
         ),
       ),
@@ -740,7 +741,7 @@ void main() {
       ChangeNotifierProvider<MusicController>.value(
         value: controller,
         child: MaterialApp(
-          theme: buildKazuTheme(KazuPalette.amoledDark),
+          theme: buildAudenicTheme(AudenicPalette.amoledDark),
           home: const Scaffold(body: SearchScreen()),
         ),
       ),
@@ -766,7 +767,7 @@ void main() {
       ChangeNotifierProvider<MusicController>.value(
         value: controller,
         child: MaterialApp(
-          theme: buildKazuTheme(KazuPalette.amoledDark),
+          theme: buildAudenicTheme(AudenicPalette.amoledDark),
           home: const Scaffold(body: SearchScreen()),
         ),
       ),
@@ -809,7 +810,7 @@ void main() {
       ChangeNotifierProvider<MusicController>.value(
         value: controller,
         child: MaterialApp(
-          theme: buildKazuTheme(KazuPalette.amoledDark),
+          theme: buildAudenicTheme(AudenicPalette.amoledDark),
           home: const Scaffold(body: HomeScreen()),
         ),
       ),
@@ -849,7 +850,7 @@ void main() {
         ChangeNotifierProvider<MusicController>.value(
           value: controller,
           child: MaterialApp(
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: const Scaffold(body: SettingsScreen()),
           ),
         ),
@@ -930,7 +931,7 @@ void main() {
         ChangeNotifierProvider<MusicController>.value(
           value: controller,
           child: MaterialApp(
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: const Scaffold(body: SettingsScreen()),
           ),
         ),
@@ -1119,7 +1120,7 @@ void main() {
       ChangeNotifierProvider<MusicController>.value(
         value: controller,
         child: MaterialApp(
-          theme: buildKazuTheme(KazuPalette.amoledDark),
+          theme: buildAudenicTheme(AudenicPalette.amoledDark),
           home: const ReplayScreen(),
         ),
       ),
@@ -1250,7 +1251,7 @@ void main() {
       ChangeNotifierProvider<MusicController>.value(
         value: controller,
         child: MaterialApp(
-          theme: buildKazuTheme(KazuPalette.amoledDark),
+          theme: buildAudenicTheme(AudenicPalette.amoledDark),
           home: Scaffold(
             body: Builder(
               builder: (context) => TextButton(
@@ -1314,7 +1315,15 @@ void main() {
         expect(style.systemNavigationBarContrastEnforced, isFalse);
       }
 
-      await tester.pumpWidget(KMusicApp(controller: controller));
+      await tester.pumpWidget(
+        AudenicApp(
+          controller: controller,
+          radio: RadioController(
+            musicController: controller,
+            player: _LifecyclePlayer(),
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
       checkBars();
       await tester.tap(find.byTooltip('Profile'));
@@ -1351,7 +1360,7 @@ void main() {
       ChangeNotifierProvider<MusicController>.value(
         value: controller,
         child: MaterialApp(
-          theme: buildKazuTheme(KazuPalette.amoledDark),
+          theme: buildAudenicTheme(AudenicPalette.amoledDark),
           home: const Scaffold(body: SearchScreen()),
         ),
       ),
@@ -1394,10 +1403,18 @@ void main() {
       return controller;
     }))!;
     await tester.pumpWidget(
-      ChangeNotifierProvider<MusicController>.value(
-        value: controller,
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<MusicController>.value(value: controller),
+          ChangeNotifierProvider<RadioController>.value(
+            value: RadioController(
+              musicController: controller,
+              player: _LifecyclePlayer(),
+            ),
+          ),
+        ],
         child: MaterialApp(
-          theme: buildKazuTheme(KazuPalette.amoledDark),
+          theme: buildAudenicTheme(AudenicPalette.amoledDark),
           home: const HomeShell(),
         ),
       ),
@@ -1456,10 +1473,18 @@ void main() {
       });
       final (:controller, :handler) = setup!;
       await tester.pumpWidget(
-        ChangeNotifierProvider<MusicController>.value(
-          value: controller,
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<MusicController>.value(value: controller),
+            ChangeNotifierProvider<RadioController>.value(
+              value: RadioController(
+                musicController: controller,
+                player: _LifecyclePlayer(),
+              ),
+            ),
+          ],
           child: MaterialApp(
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: const HomeShell(),
           ),
         ),
@@ -1527,7 +1552,7 @@ void main() {
       final controller = (await tester.runAsync(() async {
         SharedPreferences.setMockInitialValues({});
         final directory = await Directory.systemTemp.createTemp(
-          'kmusic-library-scroll',
+          'audenic-library-scroll',
         );
         addTearDown(() async {
           try {
@@ -1571,7 +1596,7 @@ void main() {
         ChangeNotifierProvider<MusicController>.value(
           value: controller,
           child: MaterialApp(
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: const Scaffold(body: LibraryScreen()),
           ),
         ),
@@ -1647,16 +1672,24 @@ void main() {
         return controller;
       }))!;
       await tester.pumpWidget(
-        ChangeNotifierProvider<MusicController>.value(
-          value: controller,
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<MusicController>.value(value: controller),
+            ChangeNotifierProvider<RadioController>.value(
+              value: RadioController(
+                musicController: controller,
+                player: _LifecyclePlayer(),
+              ),
+            ),
+          ],
           child: MaterialApp(
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: const HomeShell(),
           ),
         ),
       );
 
-      expect(find.bySemanticsLabel('KMusic'), findsOneWidget);
+      expect(find.bySemanticsLabel('Audenic'), findsOneWidget);
 
       Future<void> systemBack() async {
         await tester.binding.handlePopRoute();
@@ -1874,7 +1907,7 @@ void main() {
       final controller = (await tester.runAsync(() async {
         SharedPreferences.setMockInitialValues({});
         final directory = await Directory.systemTemp.createTemp(
-          'kmusic-onboarding',
+          'audenic-onboarding',
         );
         addTearDown(() async {
           try {
@@ -1897,7 +1930,7 @@ void main() {
         ChangeNotifierProvider<MusicController>.value(
           value: controller,
           child: MaterialApp(
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: Builder(
               builder: (context) => MediaQuery(
                 data: MediaQuery.of(context).copyWith(disableAnimations: true),
@@ -1964,11 +1997,20 @@ void main() {
         tester.view.devicePixelRatio = 1;
         tester.view.physicalSize = size;
 
-        Widget wrap(Widget child) =>
-            ChangeNotifierProvider<MusicController>.value(
-              value: controller,
+        Widget wrap(Widget child) => MultiProvider(
+              providers: [
+                ChangeNotifierProvider<MusicController>.value(
+                  value: controller,
+                ),
+                ChangeNotifierProvider<RadioController>.value(
+                  value: RadioController(
+                    musicController: controller,
+                    player: _LifecyclePlayer(),
+                  ),
+                ),
+              ],
               child: MaterialApp(
-                theme: buildKazuTheme(KazuPalette.amoledDark),
+                theme: buildAudenicTheme(AudenicPalette.amoledDark),
                 home: Builder(
                   builder: (context) => MediaQuery(
                     data: MediaQuery.of(context).copyWith(
@@ -2036,7 +2078,7 @@ void main() {
       );
 
       final player = _LifecyclePlayer();
-      final handler = KazuAudioHandler(player: player);
+      final handler = AudenicAudioHandler(player: player);
       addTearDown(handler.disposeHandler);
 
       AudioTrack mk(String id) => AudioTrack(
@@ -2087,7 +2129,7 @@ void main() {
       );
 
       final player = _LifecyclePlayer();
-      final handler = KazuAudioHandler(player: player);
+      final handler = AudenicAudioHandler(player: player);
       addTearDown(handler.disposeHandler);
 
       final track = AudioTrack(
@@ -2147,7 +2189,7 @@ void main() {
 
       final player = _LifecyclePlayer();
       var requests = 0;
-      final handler = KazuAudioHandler(
+      final handler = AudenicAudioHandler(
         player: player,
         focusRequester: () async => ++requests > 1,
       );
@@ -2195,7 +2237,7 @@ void main() {
     addTearDown(() => messenger.setMockMethodCallHandler(sessionChannel, null));
 
     final player = _LifecyclePlayer();
-    final handler = KazuAudioHandler(
+    final handler = AudenicAudioHandler(
       player: player,
       focusRequester: () async => true,
     );
@@ -2284,7 +2326,7 @@ void main() {
     await storage.saveTracks([t1, t2]);
 
     final player = _LifecyclePlayer();
-    final handler = KazuAudioHandler(
+    final handler = AudenicAudioHandler(
       player: player,
       focusRequester: () async => true,
     );
@@ -2336,7 +2378,7 @@ void main() {
     addTearDown(() => messenger.setMockMethodCallHandler(sessionChannel, null));
 
     final player = _LifecyclePlayer();
-    final handler = KazuAudioHandler(
+    final handler = AudenicAudioHandler(
       player: player,
       focusRequester: () async => true,
     );
@@ -2391,7 +2433,7 @@ void main() {
         Directory.systemTemp,
       );
       final player = _LifecyclePlayer();
-      final handler = KazuAudioHandler(
+      final handler = AudenicAudioHandler(
         player: player,
         focusRequester: () async => true,
       );
@@ -2449,7 +2491,7 @@ void main() {
     addTearDown(() => messenger.setMockMethodCallHandler(sessionChannel, null));
 
     final player = _LifecyclePlayer();
-    final handler = KazuAudioHandler(
+    final handler = AudenicAudioHandler(
       player: player,
       focusRequester: () async => true,
       startupCommandTimeout: const Duration(milliseconds: 40),
@@ -2877,7 +2919,7 @@ void main() {
           ChangeNotifierProvider<MusicController>.value(
             value: controller,
             child: MaterialApp(
-              theme: buildKazuTheme(KazuPalette.amoledDark),
+              theme: buildAudenicTheme(AudenicPalette.amoledDark),
               home: const NowPlayingScreen(),
             ),
           ),
@@ -2941,7 +2983,7 @@ void main() {
         ChangeNotifierProvider<MusicController>.value(
           value: setup.controller,
           child: MaterialApp(
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: const Scaffold(body: SettingsScreen()),
           ),
         ),
@@ -2968,7 +3010,7 @@ void main() {
       // Export portable preferences while disabled, turn back on, then restore
       // preferences and confirm `initialize()` loads the restored `false` value.
       final exported = setup.storage.portableSettings();
-      expect(exported['kazu_artist_video_profile'], isFalse);
+      expect(exported['audenic_artist_video_profile'], isFalse);
       await tester.runAsync(() async {
         await setup.controller.setArtistVideoProfileEnabled(true);
         expect(setup.controller.artistVideoProfileEnabled, isTrue);
@@ -3162,7 +3204,7 @@ billie.mp4
           child: MaterialApp(
             navigatorKey: navKey,
             navigatorObservers: [appRouteObserver],
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: ArtistDetailScreen(artist: billie),
           ),
         ),
@@ -3251,7 +3293,7 @@ billie.mp4
         ChangeNotifierProvider<MusicController>.value(
           value: env.controller,
           child: MaterialApp(
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: ArtistDetailScreen(
               key: ValueKey(staticArtist.id),
               artist: staticArtist,
@@ -3465,7 +3507,7 @@ sq_1080.m3u8
         ChangeNotifierProvider<MusicController>.value(
           value: env.controller,
           child: MaterialApp(
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: ArtistDetailScreen(artist: artist),
           ),
         ),
@@ -3758,7 +3800,7 @@ sq_1080.m3u8
         ChangeNotifierProvider<MusicController>.value(
           value: controller,
           child: MaterialApp(
-            theme: buildKazuTheme(KazuPalette.amoledDark),
+            theme: buildAudenicTheme(AudenicPalette.amoledDark),
             home: const Scaffold(body: SettingsScreen()),
           ),
         ),
@@ -4217,7 +4259,7 @@ class _StartupScanTestController extends MusicController {
   _StartupScanTestController(
     StorageService storage,
     LibraryScanner scanner,
-    KazuAudioHandler handler, {
+    AudenicAudioHandler handler, {
     super.startupScanDelay = Duration.zero,
   }) : super(
          storage: storage,
@@ -4470,7 +4512,7 @@ class _FakeCanvasVideoPlatform extends VideoPlayerPlatform {
 class _BackgroundTestController extends MusicController {
   _BackgroundTestController(
     StorageService storage,
-    KazuAudioHandler handler,
+    AudenicAudioHandler handler,
     CatalogScanService catalog,
   ) : super(
         storage: storage,
@@ -4576,7 +4618,7 @@ class _LocalMusicController extends MusicController {
   final StorageService storage;
   _LocalMusicController(
     this.storage,
-    KazuAudioHandler handler, {
+    AudenicAudioHandler handler, {
     LibraryScanner? scanner,
   }) : super(
          storage: storage,
@@ -4606,7 +4648,7 @@ class _LocalMusicController extends MusicController {
 class _AutoLyricsTestController extends MusicController {
   _AutoLyricsTestController(
     StorageService storage,
-    KazuAudioHandler handler,
+    AudenicAudioHandler handler,
     LyricsService lyricsService,
   ) : super(
         storage: storage,
@@ -4624,7 +4666,7 @@ class _AutoLyricsTestController extends MusicController {
 }
 
 class _RestoringAudioHandler extends BaseAudioHandler
-    implements KazuAudioHandler {
+    implements AudenicAudioHandler {
   final loadStarted = Completer<void>();
   final finishLoad = Completer<void>();
   int playCalls = 0;

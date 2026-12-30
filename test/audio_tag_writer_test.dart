@@ -6,12 +6,12 @@ import 'package:audio_metadata_reader/audio_metadata_reader.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:kazu_music/models/audio_track.dart';
-import 'package:kazu_music/services/audio_tag_writer.dart';
-import 'package:kazu_music/services/embedded_lyrics.dart';
-import 'package:kazu_music/services/library_scanner.dart';
-import 'package:kazu_music/services/lyrics_service.dart';
-import 'package:kazu_music/services/storage_service.dart';
+import 'package:audenic/models/audio_track.dart';
+import 'package:audenic/services/audio_tag_writer.dart';
+import 'package:audenic/services/embedded_lyrics.dart';
+import 'package:audenic/services/library_scanner.dart';
+import 'package:audenic/services/lyrics_service.dart';
+import 'package:audenic/services/storage_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -19,7 +19,7 @@ void main() {
   late Directory folder;
 
   setUp(() async {
-    folder = await Directory.systemTemp.createTemp('kazu-tags-test-');
+    folder = await Directory.systemTemp.createTemp('audenic-tags-test-');
   });
 
   tearDown(() => folder.delete(recursive: true));
@@ -142,7 +142,7 @@ void main() {
       const artistId = '12345678-1234-1234-1234-123456789abc';
       const pasted = '[00:03.00]<00:03.00>Café <00:04.00>東京';
       final frames = [
-        ..._id3Frame('TIT1', 'Kazu Music release type: EP'),
+        ..._id3Frame('TIT1', 'Audenic Music release type: EP'),
         ..._id3Frame('TPE1', 'Echo'),
         ..._id3Frame('TXXX', 'MusicBrainz Artist Id\u0000$artistId'),
       ];

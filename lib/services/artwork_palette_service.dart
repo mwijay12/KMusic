@@ -146,10 +146,10 @@ class EdgeBlendPalette {
 
 class ArtworkPaletteService {
   static const MethodChannel _nativeChannel = MethodChannel(
-    'com.kazu.music/media_scanner',
+    'com.audenic.player/media_scanner',
   );
 
-  static const _streamChannel = MethodChannel('com.kazu.music/motion_frame');
+  static const _streamChannel = MethodChannel('com.audenic.player/motion_frame');
 
   // Only colors are retained in memory. Reuse an exact local sample when
   // disabling the cache turns the same artwork into a streaming URL.

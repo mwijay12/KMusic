@@ -16,7 +16,7 @@ Future<void> showQueueSheet(BuildContext context) {
     useSafeArea: true,
     shape: RoundedRectangleBorder(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(KazuPalette.radiusSheet),
+        top: Radius.circular(AudenicPalette.radiusSheet),
       ),
       side: BorderSide(color: p.border, width: 1),
     ),
@@ -233,7 +233,7 @@ class _QueueRowState extends State<_QueueRow> {
         ),
         child: Material(
           color: active ? p.subtle.withValues(alpha: .65) : Colors.transparent,
-          borderRadius: BorderRadius.circular(KazuPalette.radiusCompact),
+          borderRadius: BorderRadius.circular(AudenicPalette.radiusCompact),
           child: ListTile(
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 10,
@@ -243,7 +243,7 @@ class _QueueRowState extends State<_QueueRow> {
             leading: ArtworkBox(
               artworkPath: track.artworkPath,
               size: 40,
-              radius: KazuPalette.radiusCompact,
+              radius: AudenicPalette.radiusCompact,
               iconSize: 16,
             ),
             title: Text(

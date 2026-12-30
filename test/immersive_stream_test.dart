@@ -4,15 +4,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:kazu_music/services/artwork_palette_service.dart';
-import 'package:kazu_music/services/catalog_scan_service.dart';
-import 'package:kazu_music/services/storage_service.dart';
+import 'package:audenic/services/artwork_palette_service.dart';
+import 'package:audenic/services/catalog_scan_service.dart';
+import 'package:audenic/services/storage_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const stream = 'https://example.org/album/tall.m3u8';
-  const channel = MethodChannel('com.kazu.music/motion_frame');
+  const channel = MethodChannel('com.audenic.player/motion_frame');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));

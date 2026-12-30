@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
-const appName = 'KMusic';
+import 'theme/app_tokens.dart';
 
+/// Audenic — premium local music & live online radio.
+const appName = 'AUDENIC';
+const appTagline = 'Sound, elevated.';
+
+/// Wordmark used across the app: a gold "A" sound-wave glyph followed by the
+/// tracked AUDENIC lettering.
 class AppWordmark extends StatelessWidget {
   const AppWordmark({
     super.key,
@@ -10,17 +16,20 @@ class AppWordmark extends StatelessWidget {
     this.suffix = '',
     this.maxLines,
     this.overflow,
+    this.gold = true,
   });
+
   final TextStyle? style;
   final String prefix, suffix;
   final int? maxLines;
   final TextOverflow? overflow;
+  final bool gold;
 
   @override
   Widget build(BuildContext context) {
     final text = DefaultTextStyle.of(context).style.merge(style);
     final em = text.fontSize ?? 14;
-    final ink = text.color ?? Theme.of(context).colorScheme.onSurface;
+    final p = context.palette;
     return Semantics(
       label: '$prefix$appName$suffix',
       excludeSemantics: true,
@@ -29,14 +38,23 @@ class AppWordmark extends StatelessWidget {
           children: [
             if (prefix.isNotEmpty) TextSpan(text: prefix),
             WidgetSpan(
-              alignment: PlaceholderAlignment.aboveBaseline,
+              alignment: PlaceholderAlignment.middle,
               baseline: TextBaseline.alphabetic,
               child: CustomPaint(
-                size: Size(em * 1.05, em * .72),
-                painter: _KMark(ink),
+                size: Size(em * 0.92, em * 0.92),
+                painter: _AudenicGlyph(
+                  gold: gold,
+                  fallback: text.color ?? p.textPrimary,
+                ),
               ),
             ),
-            const TextSpan(text: '\u2060Music'),
+            TextSpan(
+              text: 'UDENIC',
+              style: TextStyle(
+                letterSpacing: em >= 20 ? 1.4 : 0.9,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             if (suffix.isNotEmpty) TextSpan(text: suffix),
           ],
         ),
@@ -48,37 +66,85 @@ class AppWordmark extends StatelessWidget {
   }
 }
 
-// Same paths as Android's ic_notification_kmusic. Align the K arms to
-// the cap height and let the note descend just below the baseline.
-class _KMark extends CustomPainter {
-  const _KMark(this.color);
-  final Color color;
-  static final _path = Path()
-    ..moveTo(7.1, 4.4)
-    ..lineTo(10.6, 4.4)
-    ..lineTo(10.6, 14.5)
-    ..cubicTo(10.6, 17.4, 7.7, 20.2, 4.5, 20.2)
-    ..cubicTo(2.6, 20.2, 1.7, 19.3, 1.7, 17.9)
-    ..cubicTo(1.7, 15.6, 4.2, 13.3, 6.4, 13.3)
-    ..cubicTo(6.7, 13.3, 6.9, 13.4, 7.1, 13.5)
-    ..close()
-    ..moveTo(11.8, 9.6)
-    ..lineTo(17.3, 4.4)
-    ..lineTo(22.2, 4.4)
-    ..lineTo(15.2, 11.2)
-    ..lineTo(22.3, 19)
-    ..lineTo(17.5, 19)
-    ..lineTo(11.8, 13.1)
-    ..close();
+/// Metallic champagne-gold "A" ribbon with three sound bars, matching the
+/// launcher icon and the Android notification glyph.
+class _AudenicGlyph extends CustomPainter {
+  const _AudenicGlyph({required this.gold, required this.fallback});
+
+  final bool gold;
+  final Color fallback;
+
+  static const _gradient = LinearGradient(
+    colors: [Color(0xFFF7DFA8), Color(0xFFE8C17B), Color(0xFFC58F45)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static final _ribbon = Path()
+    ..moveTo(3.0, 19.2)
+    ..lineTo(10.4, 3.2)
+    ..quadraticTo(11.0, 2.0, 11.6, 3.2)
+    ..lineTo(19.0, 19.2)
+    ..moveTo(5.9, 14.8)
+    ..lineTo(16.1, 14.8);
+
   @override
   void paint(Canvas canvas, Size size) {
+    final scale = size.height / 22.0;
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.15
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..shader = gold
+          ? _gradient.createShader(Offset.zero & const Size(22, 22))
+          : fallback;
     canvas.save();
-    canvas.scale(size.height / 14.6);
-    canvas.translate(-1.7, -4.4);
-    canvas.drawPath(_path, Paint()..color = color);
+    canvas.scale(scale);
+    canvas.drawPath(_ribbon, paint);
+    // Sound bars in the negative space of the A.
+    canvas.drawLine(const Offset(8.7, 12.1), const Offset(8.7, 16.4), paint);
+    canvas.drawLine(const Offset(11.0, 9.8), const Offset(11.0, 16.4), paint);
+    canvas.drawLine(const Offset(13.3, 12.1), const Offset(13.3, 16.4), paint);
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_KMark old) => old.color != color;
+  bool shouldRepaint(_AudenicGlyph old) =>
+      old.gold != gold || old.fallback != fallback;
+}
+
+/// Rounded brand emblem for splash / hero surfaces.
+class AudenicEmblem extends StatelessWidget {
+  const AudenicEmblem({super.key, this.size = 72});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(size * 0.26),
+        color: const Color(0xFF07080B),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFE8C17B).withValues(alpha: 0.18),
+            blurRadius: size * 0.45,
+            offset: Offset(0, size * 0.08),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(size * 0.26),
+        child: Image.asset(
+          'assets/audenic_launcher.png',
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+        ),
+      ),
+    );
+  }
 }

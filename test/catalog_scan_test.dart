@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:kazu_music/services/catalog_scan_service.dart';
-import 'package:kazu_music/services/storage_service.dart';
+import 'package:audenic/services/catalog_scan_service.dart';
+import 'package:audenic/services/storage_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -84,7 +84,7 @@ void main() {
   Future<({StorageService storage, Directory dir})> makeStorage() async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    final dir = await Directory.systemTemp.createTemp('kazu_catalog_test_');
+    final dir = await Directory.systemTemp.createTemp('audenic_catalog_test_');
     return (storage: StorageService(prefs, dir), dir: dir);
   }
 

@@ -21,7 +21,7 @@ class LyricsService {
   final StorageService _storage;
   final http.Client _client;
 
-  static const _headers = {'User-Agent': 'KMusic/1.0'};
+  static const _headers = {'User-Agent': 'Audenic/1.0'};
 
   static final RegExp _lineTagRegex = RegExp(
     r'\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]',

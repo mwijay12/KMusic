@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kazu_music/widgets/animated_artwork_canvas.dart';
+import 'package:audenic/widgets/animated_artwork_canvas.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 class _Player extends VideoPlayerPlatform {

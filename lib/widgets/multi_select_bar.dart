@@ -40,7 +40,7 @@ class TrackMultiSelectHeader extends StatelessWidget {
           ? null
           : BoxDecoration(
               color: p.surface,
-              borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+              borderRadius: BorderRadius.circular(AudenicPalette.radiusControl),
               border: Border.all(color: p.border, width: 1),
             ),
       child: Row(
@@ -129,7 +129,7 @@ class TrackMultiSelectActionBar extends StatelessWidget {
             leading: ArtworkBox(
               artworkPath: resolvePlaylistCoverPath(controller, pl),
               size: 42,
-              radius: KazuPalette.radiusCompact,
+              radius: AudenicPalette.radiusCompact,
               iconSize: 18,
             ),
           ),
@@ -142,7 +142,7 @@ class TrackMultiSelectActionBar extends StatelessWidget {
             height: 42,
             decoration: BoxDecoration(
               color: p.subtle,
-              borderRadius: BorderRadius.circular(KazuPalette.radiusCompact),
+              borderRadius: BorderRadius.circular(AudenicPalette.radiusCompact),
             ),
             child: Icon(Icons.add_rounded, size: 20, color: p.iconActive),
           ),
@@ -347,7 +347,7 @@ class _ActionItem extends StatelessWidget {
     return Expanded(
       child: InkWell(
         onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+        borderRadius: BorderRadius.circular(AudenicPalette.radiusControl),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
           child: Column(

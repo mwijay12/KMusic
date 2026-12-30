@@ -47,7 +47,7 @@ class PlayerOptions {
         (folder) => p.equals(folder, path) || p.isWithin(folder, path),
       );
 
-  static const channel = MethodChannel('kmusic/wifi');
+  static const channel = MethodChannel('audenic/wifi');
   bool wifi = !Platform.isAndroid;
   bool get online => !flag('wifi') || wifi;
   Future<void> monitor(void Function() changed) async {

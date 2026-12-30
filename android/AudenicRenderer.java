@@ -11,10 +11,10 @@ import io.flutter.plugin.common.*;
 import java.nio.ByteBuffer;
 import java.util.*;
 
-final class KMusicRenderer extends DefaultRenderersFactory {
+final class AudenicRenderer extends DefaultRenderersFactory {
     private static volatile boolean mono;
     private static volatile int fadeMs;
-    private static final Set<KMusicRenderer> active = new HashSet<>();
+    private static final Set<AudenicRenderer> active = new HashSet<>();
     private final Context context;
     private ExoPlayer main, incoming;
     private MediaItem target;
@@ -28,17 +28,17 @@ final class KMusicRenderer extends DefaultRenderersFactory {
     };
     private final Handler handler = new Handler(android.os.Looper.getMainLooper());
 
-    KMusicRenderer(Context context) {
+    AudenicRenderer(Context context) {
         super(context);
         this.context = context.getApplicationContext();
     }
 
     static void register(BinaryMessenger messenger) {
-        new MethodChannel(messenger, "kmusic/output").setMethodCallHandler((call, result) -> {
+        new MethodChannel(messenger, "audenic/output").setMethodCallHandler((call, result) -> {
             mono = Boolean.TRUE.equals(call.argument("mono"));
             Number fadeArg = call.argument("fade");
             fadeMs = 1000 * (fadeArg != null ? fadeArg.intValue() : 0);
-            for (KMusicRenderer renderer : active) renderer.schedule();
+            for (AudenicRenderer renderer : active) renderer.schedule();
             result.success(null);
         });
     }
@@ -51,7 +51,7 @@ final class KMusicRenderer extends DefaultRenderersFactory {
             builder.setAudioProcessors(new AudioProcessor[]{new Mono()});
             return builder.build();
         } catch (RuntimeException | LinkageError error) {
-            android.util.Log.w("KMusic", "Using default audio sink", error);
+            android.util.Log.w("Audenic", "Using default audio sink", error);
             return super.buildAudioSink(context, floats, params);
         }
     }
@@ -160,7 +160,7 @@ final class KMusicRenderer extends DefaultRenderersFactory {
         if (incoming == null && left > 150 && main.getVolume() > 0 && item.localConfiguration != null) {
             target = item;
             original = main.getVolume();
-            incoming = new ExoPlayer.Builder(context, new KMusicRenderer(context)).build();
+            incoming = new ExoPlayer.Builder(context, new AudenicRenderer(context)).build();
             int sessionId = main.getAudioSessionId();
             if (sessionId > 0) incoming.setAudioSessionId(sessionId);
             incoming.setAudioAttributes(main.getAudioAttributes(), false);

@@ -366,7 +366,7 @@ class LibraryScanner {
     final artDir = await _storage.artworkCacheDir;
     final localFiles = <File>[];
     final seenPaths = <String>{};
-    const channel = MethodChannel('com.kazu.music/media_scanner');
+    const channel = MethodChannel('com.audenic.player/media_scanner');
     for (final picked in files) {
       var path = picked.path;
       if (Platform.isAndroid && picked is AndroidPlatformFile) {

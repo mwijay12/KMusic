@@ -648,7 +648,7 @@ class _CategoryPage extends StatelessWidget {
                         if (!await confirmRemoval(
                               context,
                               "Clear library index?",
-                              "Playback will stop and your tracks and selected folders will be removed from KMusic. Your audio files will stay on your device.",
+                              "Playback will stop and your tracks and selected folders will be removed from Audenic. Your audio files will stay on your device.",
                               "Clear index",
                             ) ||
                             !context.mounted)
@@ -1046,7 +1046,7 @@ class _CategoryPage extends StatelessWidget {
       useSafeArea: true,
       shape: RoundedRectangleBorder(
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(KazuPalette.radiusSheet),
+          top: Radius.circular(AudenicPalette.radiusSheet),
         ),
         side: BorderSide(color: p.border, width: 1),
       ),
@@ -1109,7 +1109,7 @@ class _CategoryPage extends StatelessWidget {
                                 ArtworkBox(
                                   artworkPath: album.artworkPath,
                                   size: 44,
-                                  radius: KazuPalette.radiusCompact,
+                                  radius: AudenicPalette.radiusCompact,
                                   iconSize: 18,
                                 ),
                                 const SizedBox(width: 12),

@@ -87,7 +87,7 @@ Future<void> showEditLyricsSheet(
     useSafeArea: true,
     shape: RoundedRectangleBorder(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(KazuPalette.radiusSheet),
+        top: Radius.circular(AudenicPalette.radiusSheet),
       ),
       side: BorderSide(color: p.border, width: 1),
     ),

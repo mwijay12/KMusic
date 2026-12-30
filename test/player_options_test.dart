@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:kazu_music/models/audio_track.dart';
-import 'package:kazu_music/services/storage_service.dart';
-import 'package:kazu_music/services/player_options.dart';
-import 'package:kazu_music/services/playlist_exchange.dart';
+import 'package:audenic/models/audio_track.dart';
+import 'package:audenic/services/storage_service.dart';
+import 'package:audenic/services/player_options.dart';
+import 'package:audenic/services/playlist_exchange.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -39,7 +39,7 @@ void main() {
       'opt_balance': 999,
       'opt_rate': 44100,
       'opt_notification': 1,
-      'kazu_user_avatar_path': 'invalid',
+      'audenic_user_avatar_path': 'invalid',
     });
     expect(o.flag('mono'), true);
     expect(o.number('fade'), 12);
@@ -48,7 +48,7 @@ void main() {
     }
     expect(storage.loadHiddenAlbums(), {'hidden', 'other'});
     expect(storage.loadEqBands(), [1, 1, 1, 1, 1]);
-    expect(o.prefs.containsKey('kazu_user_avatar_path'), false);
+    expect(o.prefs.containsKey('audenic_user_avatar_path'), false);
   });
   test('Wi-Fi only is enabled by default and blocks requests when not on Wi-Fi', () async {
     var calls = 0;

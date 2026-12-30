@@ -442,7 +442,7 @@ class CatalogScanService {
   }
 
   static const _timeout = Duration(seconds: 8);
-  static const _userAgent = 'KMusic/1.0';
+  static const _userAgent = 'Audenic/1.0';
 
   static List<String> allArtistSearchCandidates(String artist) {
     final trimmed = artist.trim();
@@ -2390,7 +2390,7 @@ class CatalogScanService {
       );
       final dir = temporary
           ? await Directory(
-              p.join(Directory.systemTemp.path, 'kmusic_portraits'),
+              p.join(Directory.systemTemp.path, 'audenic_portraits'),
             ).create(recursive: true)
           : await _storage.artistCacheDir;
       final ext = imageUrl.toLowerCase().contains('.png') ? 'png' : 'jpg';

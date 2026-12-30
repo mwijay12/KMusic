@@ -21,7 +21,7 @@ Future<void> queueTrackWithToast(
   }
 }
 
-/// Spotify-style bidirectional swipe-to-queue wrapper styled in Kazu's Music's
+/// Spotify-style bidirectional swipe-to-queue wrapper styled in Audenic's Music's
 /// clean monochrome AMOLED theme. Swiping either left or right past the
 /// threshold arms the action with haptic feedback and smoothly springs back on
 /// release without removing the row from the list.
@@ -35,7 +35,7 @@ class SwipeToQueueTile extends StatefulWidget {
     this.icon = Icons.queue_music_rounded,
     this.backgroundColor,
     this.borderRadius = const BorderRadius.all(
-      Radius.circular(KazuPalette.radiusCompact),
+      Radius.circular(AudenicPalette.radiusCompact),
     ),
   });
 
@@ -238,7 +238,7 @@ class _SwipeQueueBackdrop extends StatelessWidget {
     required this.borderRadius,
   });
 
-  final KazuPalette palette;
+  final AudenicPalette palette;
   final bool swipingRight;
   final double revealedWidth;
   final double progress;

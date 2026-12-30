@@ -52,7 +52,7 @@ class SearchScreenState extends State<SearchScreen> {
     });
   }
 
-  Widget _genreView(KazuPalette p, MusicController controller, String genre) {
+  Widget _genreView(AudenicPalette p, MusicController controller, String genre) {
     final source = controller.genreTracks[genre] ?? const <AudioTrack>[];
     if (!identical(source, _genreSource)) {
       final available = {for (final t in source) t.id: t};
@@ -391,7 +391,7 @@ class SearchScreenState extends State<SearchScreen> {
 
   Widget _buildRecentSearches(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     final recents = controller.recentSearches;
@@ -488,7 +488,7 @@ class SearchScreenState extends State<SearchScreen> {
           padding: const EdgeInsets.only(bottom: 6),
           child: InkWell(
             onTap: () => _openRecentSearch(context, controller, item),
-            borderRadius: BorderRadius.circular(KazuPalette.radiusCompact),
+            borderRadius: BorderRadius.circular(AudenicPalette.radiusCompact),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
               child: Row(
@@ -500,7 +500,7 @@ class SearchScreenState extends State<SearchScreen> {
                       decoration: BoxDecoration(
                         color: p.subtle,
                         borderRadius: BorderRadius.circular(
-                          KazuPalette.radiusCompact,
+                          AudenicPalette.radiusCompact,
                         ),
                       ),
                       child: Icon(
@@ -534,7 +534,7 @@ class SearchScreenState extends State<SearchScreen> {
                     ArtworkBox(
                       artworkPath: resolvedArt,
                       size: 46,
-                      radius: KazuPalette.radiusCompact,
+                      radius: AudenicPalette.radiusCompact,
                       iconSize: 18,
                     ),
                   const SizedBox(width: 12),
@@ -656,7 +656,7 @@ class SearchScreenState extends State<SearchScreen> {
     }
   }
 
-  Widget _buildBrowseCategories(KazuPalette p, MusicController controller) {
+  Widget _buildBrowseCategories(AudenicPalette p, MusicController controller) {
     final genres = controller.genreTracks.entries.toList()
       ..sort((a, b) => b.value.length.compareTo(a.value.length));
 
@@ -722,14 +722,14 @@ class SearchScreenState extends State<SearchScreen> {
                     _applyQuery(entry.label);
                   },
                   borderRadius: BorderRadius.circular(
-                    KazuPalette.radiusCompact,
+                    AudenicPalette.radiusCompact,
                   ),
                   child: Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: useGenres ? genreColor(entry.label) : p.surface,
                       borderRadius: BorderRadius.circular(
-                        KazuPalette.radiusCompact,
+                        AudenicPalette.radiusCompact,
                       ),
                     ),
                     child: Column(
@@ -813,7 +813,7 @@ class SearchScreenState extends State<SearchScreen> {
 
   Widget _buildResults(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     _updateResults(controller);
@@ -922,7 +922,7 @@ class SearchScreenState extends State<SearchScreen> {
                         );
                       },
                       borderRadius: BorderRadius.circular(
-                        KazuPalette.radiusCompact,
+                        AudenicPalette.radiusCompact,
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -934,7 +934,7 @@ class SearchScreenState extends State<SearchScreen> {
                             ArtworkBox(
                               artworkPath: album.artworkPath,
                               size: 46,
-                              radius: KazuPalette.radiusCompact,
+                              radius: AudenicPalette.radiusCompact,
                               iconSize: 18,
                             ),
                             const SizedBox(width: 12),
@@ -1003,7 +1003,7 @@ class SearchScreenState extends State<SearchScreen> {
                         );
                       },
                       borderRadius: BorderRadius.circular(
-                        KazuPalette.radiusCompact,
+                        AudenicPalette.radiusCompact,
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -1088,7 +1088,7 @@ class SearchScreenState extends State<SearchScreen> {
                     leading: ArtworkBox(
                       artworkPath: playlist.artworkPath,
                       size: 48,
-                      radius: KazuPalette.radiusControl,
+                      radius: AudenicPalette.radiusControl,
                       iconSize: 24,
                     ),
                     title: Text(
@@ -1119,7 +1119,7 @@ class SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _resultSection(
-    KazuPalette p,
+    AudenicPalette p,
     String title,
     int count,
     IndexedWidgetBuilder itemBuilder,

@@ -21,7 +21,7 @@ class CircularPlayPauseButton extends StatelessWidget {
   final bool isLoading;
   final double size;
   final double iconSize;
-  final KazuPalette? palette;
+  final AudenicPalette? palette;
   final String? tooltip;
 
   @override
@@ -82,7 +82,7 @@ class ShuffleButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool compact;
   final bool borderless;
-  final KazuPalette? palette;
+  final AudenicPalette? palette;
   final String tooltip;
 
   @override

@@ -192,11 +192,11 @@ class StorageService {
         },
       };
 
-  static const _cacheLimitKey = 'kmusic_cache_limit_mb';
+  static const _cacheLimitKey = 'audenic_cache_limit_mb';
   static const _categoryLimitKeys = <MediaCacheCategory, String>{
-    MediaCacheCategory.animatedCovers: 'kmusic_cache_limit_animated_covers_mb',
-    MediaCacheCategory.lyrics: 'kmusic_cache_limit_lyrics_mb',
-    MediaCacheCategory.artistPhotos: 'kmusic_cache_limit_artist_photos_mb',
+    MediaCacheCategory.animatedCovers: 'audenic_cache_limit_animated_covers_mb',
+    MediaCacheCategory.lyrics: 'audenic_cache_limit_lyrics_mb',
+    MediaCacheCategory.artistPhotos: 'audenic_cache_limit_artist_photos_mb',
   };
   static const _categoryDefaultLimits = <MediaCacheCategory, int>{
     MediaCacheCategory.animatedCovers: 5120,
@@ -250,7 +250,7 @@ class StorageService {
     return switch (folder) {
       'canvas_cache' => MediaCacheCategory.animatedCovers,
       'lyrics_cache' => MediaCacheCategory.lyrics,
-      'artist_cache' || 'kmusic_portraits' => MediaCacheCategory.artistPhotos,
+      'artist_cache' || 'audenic_portraits' => MediaCacheCategory.artistPhotos,
       _ => null,
     };
   }
@@ -655,7 +655,7 @@ class StorageService {
           _keyColorMiniPlayer,
           _keyShowPlayerSpecs,
           _keyPersistentQueue,
-          'kmusic_tall_artwork',
+          'audenic_tall_artwork',
         }.contains(key) ||
         key.startsWith('removed_motion_'))
       return bool;
@@ -669,7 +669,7 @@ class StorageService {
       return int;
     if (key.startsWith(_keyCollectionSortPrefix))
       return key.endsWith('_reversed') ? bool : String;
-    if (key.startsWith('kazu_library_custom_order_') ||
+    if (key.startsWith('audenic_library_custom_order_') ||
         {_keyEqBands, _keyHiddenAlbums}.contains(key))
       return List;
     if ({
@@ -740,43 +740,43 @@ class StorageService {
 
   final Directory _appDocDir;
 
-  static const _keyThemeDark = 'kazu_amoled_dark';
-  static const _keyFavorites = 'kazu_favorites';
-  static const _keyFolders = 'kazu_watched_folders';
-  static const _keySortField = 'kazu_sort_field';
-  static const _keySortAsc = 'kazu_sort_asc';
-  static const _keyEqEnabled = 'kazu_eq_enabled';
-  static const _keyEqPreset = 'kazu_eq_preset';
-  static const _keyEqBands = 'kazu_eq_bands';
-  static const _keyAutoFetchLyrics = 'kazu_auto_fetch_lyrics';
-  static const _keyAnimatedCanvas = 'kazu_animated_canvas';
-  static const _keyArtistVideoProfile = 'kazu_artist_video_profile';
+  static const _keyThemeDark = 'audenic_amoled_dark';
+  static const _keyFavorites = 'audenic_favorites';
+  static const _keyFolders = 'audenic_watched_folders';
+  static const _keySortField = 'audenic_sort_field';
+  static const _keySortAsc = 'audenic_sort_asc';
+  static const _keyEqEnabled = 'audenic_eq_enabled';
+  static const _keyEqPreset = 'audenic_eq_preset';
+  static const _keyEqBands = 'audenic_eq_bands';
+  static const _keyAutoFetchLyrics = 'audenic_auto_fetch_lyrics';
+  static const _keyAnimatedCanvas = 'audenic_animated_canvas';
+  static const _keyArtistVideoProfile = 'audenic_artist_video_profile';
   static const defaultAnimatedArtworkQuality = 1080;
-  static const _keyCanvasPrefix = 'kazu_canvas_';
-  static const _keyLyricsOffset = 'kazu_lyrics_offset_ms';
-  static const _keyArtistPhotoPrefix = 'kazu_artist_photo_';
-  static const _keyArtistGenrePrefix = 'kazu_artist_genre_';
-  static const _keyAlbumReleaseTypePrefix = 'kazu_album_release_type_';
-  static const _keyAlbumReleaseYearPrefix = 'kazu_album_release_year_';
-  static const _keyPlayerBgStyle = 'kazu_player_bg_style';
-  static const _keyColorMiniPlayer = 'kazu_album_color_mini_player';
-  static const _keyShowPlayerSpecs = 'kazu_show_player_specs';
-  static const _keyCollectionViewPrefix = 'kazu_collection_view_';
-  static const _keyCollectionSortPrefix = 'kazu_collection_sort_';
-  static const _keyRecentPlays = 'kazu_recent_plays';
-  static const _keyLastBackupAt = 'kazu_history_last_backup_at';
-  static const _keyPersistentQueue = 'kazu_persistent_queue';
-  static const _keySavedQueueState = 'kazu_saved_queue_state';
-  static const _keyActivePlaySession = 'kazu_active_play_session';
-  static const _keyRecentSearches = 'kazu_recent_searches';
-  static const _keyHiddenAlbums = 'kazu_hidden_albums';
-  static const _keyShuffledContexts = 'kazu_shuffled_contexts';
-  static const _keyUserName = 'kazu_user_name';
-  static const _keyUserBio = 'kazu_user_bio';
-  static const _keyUserAvatarPath = 'kazu_user_avatar_path';
-  static const _keyUserBannerPath = 'kazu_user_banner_path';
-  static const _keyOnboardingCompleted = 'kazu_onboarding_completed';
-  static const _keyTagSchemaVersion = 'kazu_tag_schema_version';
+  static const _keyCanvasPrefix = 'audenic_canvas_';
+  static const _keyLyricsOffset = 'audenic_lyrics_offset_ms';
+  static const _keyArtistPhotoPrefix = 'audenic_artist_photo_';
+  static const _keyArtistGenrePrefix = 'audenic_artist_genre_';
+  static const _keyAlbumReleaseTypePrefix = 'audenic_album_release_type_';
+  static const _keyAlbumReleaseYearPrefix = 'audenic_album_release_year_';
+  static const _keyPlayerBgStyle = 'audenic_player_bg_style';
+  static const _keyColorMiniPlayer = 'audenic_album_color_mini_player';
+  static const _keyShowPlayerSpecs = 'audenic_show_player_specs';
+  static const _keyCollectionViewPrefix = 'audenic_collection_view_';
+  static const _keyCollectionSortPrefix = 'audenic_collection_sort_';
+  static const _keyRecentPlays = 'audenic_recent_plays';
+  static const _keyLastBackupAt = 'audenic_history_last_backup_at';
+  static const _keyPersistentQueue = 'audenic_persistent_queue';
+  static const _keySavedQueueState = 'audenic_saved_queue_state';
+  static const _keyActivePlaySession = 'audenic_active_play_session';
+  static const _keyRecentSearches = 'audenic_recent_searches';
+  static const _keyHiddenAlbums = 'audenic_hidden_albums';
+  static const _keyShuffledContexts = 'audenic_shuffled_contexts';
+  static const _keyUserName = 'audenic_user_name';
+  static const _keyUserBio = 'audenic_user_bio';
+  static const _keyUserAvatarPath = 'audenic_user_avatar_path';
+  static const _keyUserBannerPath = 'audenic_user_banner_path';
+  static const _keyOnboardingCompleted = 'audenic_onboarding_completed';
+  static const _keyTagSchemaVersion = 'audenic_tag_schema_version';
   static const int currentTagSchemaVersion = 7;
 
   static Future<StorageService> create() async {
@@ -786,7 +786,7 @@ class StorageService {
   }
 
   Map<String, dynamic>? loadMetadataDefaults(String trackId) {
-    final raw = _prefs.getString('kazu_metadata_defaults_$trackId');
+    final raw = _prefs.getString('audenic_metadata_defaults_$trackId');
     if (raw == null) return null;
     try {
       return jsonDecode(raw) as Map<String, dynamic>;
@@ -800,7 +800,7 @@ class StorageService {
     Map<String, dynamic> defaults,
   ) async {
     if (!await _prefs.setString(
-      'kazu_metadata_defaults_$trackId',
+      'audenic_metadata_defaults_$trackId',
       jsonEncode(defaults),
     )) {
       throw const FileSystemException('Could not save original metadata');
@@ -818,15 +818,15 @@ class StorageService {
     return retained.path;
   }
 
-  File get _tracksFile => File(p.join(_appDocDir.path, 'kazu_tracks.json'));
+  File get _tracksFile => File(p.join(_appDocDir.path, 'audenic_tracks.json'));
   File get _playlistsFile =>
-      File(p.join(_appDocDir.path, 'kazu_playlists.json'));
+      File(p.join(_appDocDir.path, 'audenic_playlists.json'));
   File get _catalogScanFile =>
-      File(p.join(_appDocDir.path, 'kazu_catalog_scan.json'));
+      File(p.join(_appDocDir.path, 'audenic_catalog_scan.json'));
   File get _lyricsScanFile =>
-      File(p.join(_appDocDir.path, 'kazu_lyrics_scan.json'));
+      File(p.join(_appDocDir.path, 'audenic_lyrics_scan.json'));
   File get _historyFile =>
-      File(p.join(_appDocDir.path, 'kazu_listening_history.json'));
+      File(p.join(_appDocDir.path, 'audenic_listening_history.json'));
 
   Future<Directory> get artworkCacheDir async {
     final dir = Directory(p.join(_appDocDir.path, 'artwork_cache'));
@@ -924,10 +924,10 @@ class StorageService {
       _prefs.setStringList(_keyFolders, folders);
 
   List<String> loadCustomLibraryOrder(String section) =>
-      _prefs.getStringList('kazu_library_custom_order_$section') ?? const [];
+      _prefs.getStringList('audenic_library_custom_order_$section') ?? const [];
 
   Future<void> saveCustomLibraryOrder(String section, List<String> ids) =>
-      _prefs.setStringList('kazu_library_custom_order_$section', ids);
+      _prefs.setStringList('audenic_library_custom_order_$section', ids);
 
   LibrarySortField loadSortField() {
     final raw = _prefs.getString(_keySortField);
@@ -988,10 +988,10 @@ class StorageService {
   Future<void> saveArtistVideoProfileEnabled(bool enabled) =>
       _prefs.setBool(_keyArtistVideoProfile, enabled);
 
-  bool loadTallArtwork() => _prefs.getBool('kmusic_tall_artwork') ?? false;
+  bool loadTallArtwork() => _prefs.getBool('audenic_tall_artwork') ?? false;
 
   Future<void> saveTallArtwork(bool enabled) =>
-      _prefs.setBool('kmusic_tall_artwork', enabled);
+      _prefs.setBool('audenic_tall_artwork', enabled);
 
   PlayerBackgroundStyle loadPlayerBackgroundStyle() {
     final raw = _prefs.getString(_keyPlayerBgStyle);
@@ -1470,7 +1470,7 @@ class StorageService {
   Future<void> saveLastBackupAt(DateTime dt) =>
       _prefs.setString(_keyLastBackupAt, dt.toIso8601String());
 
-  static const String backupFileName = 'kmusic_rewind_backup.json';
+  static const String backupFileName = 'audenic_rewind_backup.json';
 
   static String encodeBackupPayload({
     required List<PlayEvent> history,
@@ -1565,7 +1565,7 @@ bool trimMediaCache(String root, int budget, Set<String> protected) =>
     'canvas_cache',
     'artist_cache',
     'lyrics_cache',
-    if (includeTemporary) 'kmusic_portraits',
+    if (includeTemporary) 'audenic_portraits',
   ]) {
     final category = switch (folder) {
       'canvas_cache' => MediaCacheCategory.animatedCovers,
@@ -1574,7 +1574,7 @@ bool trimMediaCache(String root, int budget, Set<String> protected) =>
     };
     final dir = Directory(
       p.join(
-        folder == 'kmusic_portraits' ? Directory.systemTemp.path : root,
+        folder == 'audenic_portraits' ? Directory.systemTemp.path : root,
         folder,
       ),
     );
@@ -1597,7 +1597,7 @@ bool trimMediaCache(String root, int budget, Set<String> protected) =>
           continue;
         }
       }
-      if ((folder == 'artist_cache' || folder == 'kmusic_portraits') &&
+      if ((folder == 'artist_cache' || folder == 'audenic_portraits') &&
           !portraits.hasMatch(name)) {
         continue;
       }

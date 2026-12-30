@@ -33,7 +33,7 @@ class MixCover extends StatelessWidget {
     return SizedBox.square(
       dimension: size,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+        borderRadius: BorderRadius.circular(AudenicPalette.radiusControl),
         child: Image.asset(
           'assets/mixes/$name.png',
           fit: BoxFit.cover,

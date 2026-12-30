@@ -1,13 +1,21 @@
-# KMusic
+# Audenic
 
-KMusic is an Android player for the music files you keep on your phone. Scan folders or import tracks, then browse your collection by song, album, artist, or playlist. Quick Play and Recently Added give you a place to start listening.
+Audenic is a premium Android music player for the music files you keep on your phone — plus free live radio from around the world. Scan folders or import tracks, then browse your collection by song, album, artist, or playlist. Quick Play and Recently Added give you a place to start listening.
 
 - Play FLAC, WAV, MP3, and more. Turn on audio specs to see the file format, sample rate, and bitrate when available.
 - Find synced lyrics and animated album artwork when available. You can also import or paste lyrics and choose your own artwork.
 - Use Rewind to see your listening time and top songs, artists, albums, and genres by month, year, or all time.
 - Immersive Now Playing blends tall animated artwork into the player when available, and frames static covers cleanly over a color gradient otherwise.
 - Choose which folders to scan, arrange your library in a custom order, and swipe a song to add it to the queue.
-- Edit track and album details, set a release type, or let KMusic detect it. Find more releases by the same artist on the album page.
+- Edit track and album details, set a release type, or let Audenic detect it. Find more releases by the same artist on the album page.
+
+## Explore Online — Free Live Radio
+
+The Explore tab streams free internet radio powered by the open [Radio Browser](https://www.radio-browser.info/) directory — no account, no ads.
+
+- Browse Featured and Trending stations, or search by name, genre, and country.
+- Save favorites and see recently played stations for instant access.
+- Tune in to live streams with a dedicated radio player, complete with station artwork, live status, and stream quality details.
 
 ## Screenshots
 
@@ -25,7 +33,7 @@ KMusic is an Android player for the music files you keep on your phone. Scan fol
 
 ## Install on Android
 
-[Download the latest KMusic APK](https://github.com/Kazu450/KMusic/releases/latest). If Android shows **App scan recommended**, tap **Scan app** and wait for the result.
+[Download the latest Audenic APK](https://github.com/mwijay12/KMusic/releases/latest). If Android shows **App scan recommended**, tap **Scan app** and wait for the result.
 
 ## Build from source
 
@@ -40,4 +48,4 @@ Run the test suite with `flutter test`.
 
 ## License
 
-KMusic is available under the [MIT License](LICENSE).
+Audenic is available under the [MIT License](LICENSE).

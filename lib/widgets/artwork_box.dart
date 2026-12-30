@@ -11,7 +11,7 @@ class ArtworkBox extends StatelessWidget {
     super.key,
     required this.artworkPath,
     this.size = 48,
-    this.radius = KazuPalette.radiusControl,
+    this.radius = AudenicPalette.radiusControl,
     this.iconSize = 20,
   });
 
@@ -52,7 +52,7 @@ class ArtworkBox extends StatelessWidget {
     );
   }
 
-  Widget _fallback(KazuPalette p) {
+  Widget _fallback(AudenicPalette p) {
     return Center(
       child: Icon(Icons.music_note_rounded, size: iconSize, color: p.iconIdle),
     );
@@ -64,7 +64,7 @@ class LikedSongsArtwork extends StatelessWidget {
   const LikedSongsArtwork({
     super.key,
     this.size = 48,
-    this.radius = KazuPalette.radiusControl,
+    this.radius = AudenicPalette.radiusControl,
   });
 
   final double size;
