@@ -43,11 +43,40 @@ jobs:
 
       - name: Run widget and unit tests
         if: always()
-        run: flutter test
+        shell: bash
+        run: |
+          set +e
+          output="$(flutter test --reporter expanded 2>&1)"
+          status=$?
+          printf '%s\n' "$output"
+          if [ "$status" -ne 0 ]; then
+            printf '%s\n' "$output" | awk '
+              /^===== / { show=1; count=0 }
+              show { print; count++ }
+              count >= 30 { show=0 }
+            ' | while IFS= read -r line; do
+              if [ -n "$line" ]; then printf '::error::%s\n' "$line"; fi
+            done
+            printf '%s\n' "$output" | grep -E '^(Expected:|Actual:|Which:|.*Test failed|.*Some tests failed)' | while IFS= read -r line; do
+              printf '::error::%s\n' "$line"
+            done
+          fi
+          exit "$status"
 
       - name: Build debug APK
         if: always()
-        run: flutter build apk --debug
+        shell: bash
+        run: |
+          set +e
+          output="$(flutter build apk --debug 2>&1)"
+          status=$?
+          printf '%s\n' "$output"
+          if [ "$status" -ne 0 ]; then
+            printf '%s\n' "$output" | tail -100 | while IFS= read -r line; do
+              if [ -n "$line" ]; then printf '::error::%s\n' "$line"; fi
+            done
+          fi
+          exit "$status"
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4

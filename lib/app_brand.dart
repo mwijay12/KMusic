@@ -83,7 +83,7 @@ class _AudenicGlyph extends CustomPainter {
   static final _ribbon = Path()
     ..moveTo(3.0, 19.2)
     ..lineTo(10.4, 3.2)
-    ..quadraticTo(11.0, 2.0, 11.6, 3.2)
+    ..quadraticBezierTo(11.0, 2.0, 11.6, 3.2)
     ..lineTo(19.0, 19.2)
     ..moveTo(5.9, 14.8)
     ..lineTo(16.1, 14.8);
@@ -96,9 +96,10 @@ class _AudenicGlyph extends CustomPainter {
       ..strokeWidth = 2.15
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..shader = gold
-          ? _gradient.createShader(Offset.zero & const Size(22, 22))
-          : fallback;
+      ..color = fallback;
+    if (gold) {
+      paint.shader = _gradient.createShader(Offset.zero & const Size(22, 22));
+    }
     canvas.save();
     canvas.scale(scale);
     canvas.drawPath(_ribbon, paint);
