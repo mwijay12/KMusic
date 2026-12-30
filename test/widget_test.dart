@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kazu_music/models/audio_track.dart';
-import 'package:kazu_music/services/artwork_palette_service.dart';
-import 'package:kazu_music/services/lyrics_service.dart';
-import 'package:kazu_music/theme/app_theme.dart';
-import 'package:kazu_music/theme/app_tokens.dart';
-import 'package:kazu_music/widgets/animated_artwork_canvas.dart';
-import 'package:kazu_music/widgets/collection_controls.dart';
-import 'package:kazu_music/widgets/empty_state_view.dart';
-import 'package:kazu_music/widgets/error_state_card.dart';
-import 'package:kazu_music/widgets/mini_player.dart';
-import 'package:kazu_music/widgets/playback_buttons.dart';
-import 'package:kazu_music/widgets/synced_lyrics_view.dart';
-import 'package:kazu_music/widgets/skeleton_list.dart';
-import 'package:kazu_music/widgets/track_tile.dart';
+import 'package:audenic/models/audio_track.dart';
+import 'package:audenic/services/artwork_palette_service.dart';
+import 'package:audenic/services/lyrics_service.dart';
+import 'package:audenic/theme/app_theme.dart';
+import 'package:audenic/theme/app_tokens.dart';
+import 'package:audenic/widgets/animated_artwork_canvas.dart';
+import 'package:audenic/widgets/collection_controls.dart';
+import 'package:audenic/widgets/empty_state_view.dart';
+import 'package:audenic/widgets/error_state_card.dart';
+import 'package:audenic/widgets/mini_player.dart';
+import 'package:audenic/widgets/playback_buttons.dart';
+import 'package:audenic/widgets/synced_lyrics_view.dart';
+import 'package:audenic/widgets/skeleton_list.dart';
+import 'package:audenic/widgets/track_tile.dart';
 
 Widget _wrapAmoled(Widget child) {
   return MaterialApp(
-    theme: buildKazuTheme(KazuPalette.amoledDark),
+    theme: buildAudenicTheme(AudenicPalette.amoledDark),
     home: Scaffold(body: child),
   );
 }
@@ -41,7 +41,7 @@ void main() {
                 child: const SizedBox(
                   width: 80,
                   height: 120,
-                  child: KMusicSystemBars(
+                  child: AudenicSystemBars(
                     child: ColoredBox(color: Colors.white),
                   ),
                 ),
@@ -456,7 +456,7 @@ void main() {
       id: '1',
       filePath: '/music/test.flac',
       title: 'Midnight Rain',
-      artist: 'Kazu',
+      artist: 'Audenic',
       album: 'AMOLED Sessions',
       durationMs: 210000,
       format: 'FLAC',
@@ -483,7 +483,7 @@ void main() {
         id: 'swipe-1',
         filePath: '/music/swipe.flac',
         title: 'Midnight Rain',
-        artist: 'Kazu',
+        artist: 'Audenic',
         album: 'AMOLED Sessions',
         durationMs: 210000,
         format: 'FLAC',
@@ -620,7 +620,7 @@ void main() {
         )
         .first
         .color;
-    const palette = KazuPalette.amoledDark;
+    const palette = AudenicPalette.amoledDark;
     await tester.pumpWidget(player(true, albumTint: Colors.red));
     expect(
       playerSurfaceColor(),

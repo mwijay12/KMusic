@@ -91,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Widget _buildProfileAvatarButton(KazuPalette p, MusicController controller) {
+  Widget _buildProfileAvatarButton(AudenicPalette p, MusicController controller) {
     final avatarPath = controller.userAvatarPath;
     final hasFile = avatarPath != null && File(avatarPath).existsSync();
     if (hasFile) {
@@ -116,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return _buildProfileFallback(p, controller);
   }
 
-  Widget _buildProfileFallback(KazuPalette p, MusicController controller) {
+  Widget _buildProfileFallback(AudenicPalette p, MusicController controller) {
     final trimmed = controller.userName.trim();
     final initial = trimmed.isNotEmpty ? trimmed[0].toUpperCase() : null;
     return Container(
@@ -247,7 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildBody(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     switch (controller.viewState) {
@@ -274,7 +274,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildHomeContent(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     final allTracks = controller.allTracks;
@@ -383,7 +383,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           borderRadius: BorderRadius.circular(
-                            KazuPalette.radiusCompact,
+                            AudenicPalette.radiusCompact,
                           ),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
@@ -394,7 +394,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ? BoxDecoration(
                                     color: p.subtle.withValues(alpha: 0.65),
                                     borderRadius: BorderRadius.circular(
-                                      KazuPalette.radiusCompact,
+                                      AudenicPalette.radiusCompact,
                                     ),
                                   )
                                 : null,
@@ -403,7 +403,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ArtworkBox(
                                   artworkPath: track.artworkPath,
                                   size: 48,
-                                  radius: KazuPalette.radiusCompact,
+                                  radius: AudenicPalette.radiusCompact,
                                   iconSize: 18,
                                 ),
                                 const SizedBox(width: 12),
@@ -498,7 +498,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   onLongPress: () => showTrackActionsSheet(context, track),
                   borderRadius: BorderRadius.circular(
-                    KazuPalette.radiusControl,
+                    AudenicPalette.radiusControl,
                   ),
                   child: SizedBox(
                     width: 136,
@@ -508,7 +508,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ArtworkBox(
                           artworkPath: track.artworkPath,
                           size: 136,
-                          radius: KazuPalette.radiusControl,
+                          radius: AudenicPalette.radiusControl,
                           iconSize: 32,
                         ),
                         const SizedBox(height: 8),
@@ -568,7 +568,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   borderRadius: BorderRadius.circular(
-                    KazuPalette.radiusControl,
+                    AudenicPalette.radiusControl,
                   ),
                   child: SizedBox(
                     width: 136,
@@ -578,7 +578,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ArtworkBox(
                           artworkPath: album.artworkPath,
                           size: 136,
-                          radius: KazuPalette.radiusControl,
+                          radius: AudenicPalette.radiusControl,
                           iconSize: 32,
                         ),
                         const SizedBox(height: 8),

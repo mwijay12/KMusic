@@ -132,7 +132,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
                               ArtworkBox(
                                 artworkPath: widget.artworkPath,
                                 size: 72,
-                                radius: KazuPalette.radiusControl,
+                                radius: AudenicPalette.radiusControl,
                                 iconSize: 28,
                               ),
                               const SizedBox(width: 14),

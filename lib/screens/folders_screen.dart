@@ -116,7 +116,7 @@ class FoldersScreen extends StatelessWidget {
                             ),
                           ),
                           borderRadius:
-                              BorderRadius.circular(KazuPalette.radiusCompact),
+                              BorderRadius.circular(AudenicPalette.radiusCompact),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 4,

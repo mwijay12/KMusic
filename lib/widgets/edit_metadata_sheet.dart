@@ -82,7 +82,7 @@ Future<AlbumMetadataEditResult?> showEditAlbumMetadataSheet(
     useSafeArea: true,
     shape: RoundedRectangleBorder(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(KazuPalette.radiusSheet),
+        top: Radius.circular(AudenicPalette.radiusSheet),
       ),
       side: BorderSide(color: p.border, width: 1),
     ),
@@ -112,7 +112,7 @@ Future<AlbumMetadataEditResult?> showEditAlbumMetadataSheet(
                         ArtworkBox(
                           artworkPath: pickedArtwork,
                           size: 72,
-                          radius: KazuPalette.radiusControl,
+                          radius: AudenicPalette.radiusControl,
                           iconSize: 28,
                         ),
                         const SizedBox(width: 14),
@@ -460,7 +460,7 @@ Future<ArtistMetadataEditResult?> showEditArtistMetadataSheet(
     useSafeArea: true,
     shape: RoundedRectangleBorder(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(KazuPalette.radiusSheet),
+        top: Radius.circular(AudenicPalette.radiusSheet),
       ),
       side: BorderSide(color: p.border, width: 1),
     ),
@@ -497,7 +497,7 @@ Future<ArtistMetadataEditResult?> showEditArtistMetadataSheet(
                         ArtworkBox(
                           artworkPath: previewArt,
                           size: 72,
-                          radius: KazuPalette.radiusControl,
+                          radius: AudenicPalette.radiusControl,
                           iconSize: 28,
                         ),
                         const SizedBox(width: 14),
@@ -746,7 +746,7 @@ Future<void> showEditTrackMetadataSheet(
     useSafeArea: true,
     shape: RoundedRectangleBorder(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(KazuPalette.radiusSheet),
+        top: Radius.circular(AudenicPalette.radiusSheet),
       ),
       side: BorderSide(color: p.border, width: 1),
     ),

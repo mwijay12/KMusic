@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kazu_music/models/audio_track.dart';
-import 'package:kazu_music/models/listening_history.dart';
-import 'package:kazu_music/models/personal_mix.dart';
-import 'package:kazu_music/widgets/mix_cover.dart';
+import 'package:audenic/models/audio_track.dart';
+import 'package:audenic/models/listening_history.dart';
+import 'package:audenic/models/personal_mix.dart';
+import 'package:audenic/widgets/mix_cover.dart';
 
 void main() {
   final now = DateTime(2026, 12, 20, 9);

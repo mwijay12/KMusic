@@ -422,7 +422,7 @@ class LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildBody(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     if (_tab == _LibraryTab.playlists) {
@@ -468,7 +468,7 @@ class LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildSongsList(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     final tracks = controller.filteredSortedTracks;
@@ -515,7 +515,7 @@ class LibraryScreenState extends State<LibraryScreen> {
                     InkWell(
                       onTap: () => _showSortSheet(controller),
                       borderRadius: BorderRadius.circular(
-                        KazuPalette.radiusCompact,
+                        AudenicPalette.radiusCompact,
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -673,7 +673,7 @@ class LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildPlaylistsTab(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     final playlists = controller.sortedPlaylists;
@@ -806,7 +806,7 @@ class LibraryScreenState extends State<LibraryScreen> {
                         subtitle: '$favoritesCount tracks',
                         customArtwork: const LikedSongsArtwork(
                           size: 46,
-                          radius: KazuPalette.radiusControl,
+                          radius: AudenicPalette.radiusControl,
                         ),
                         onTap: openFavorites,
                       ),
@@ -888,7 +888,7 @@ class LibraryScreenState extends State<LibraryScreen> {
       useSafeArea: true,
       shape: RoundedRectangleBorder(
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(KazuPalette.radiusSheet),
+          top: Radius.circular(AudenicPalette.radiusSheet),
         ),
         side: BorderSide(color: p.border, width: 1),
       ),
@@ -951,7 +951,7 @@ class LibraryScreenState extends State<LibraryScreen> {
                                 ArtworkBox(
                                   artworkPath: album.artworkPath,
                                   size: 44,
-                                  radius: KazuPalette.radiusCompact,
+                                  radius: AudenicPalette.radiusCompact,
                                   iconSize: 18,
                                 ),
                                 const SizedBox(width: 12),
@@ -1012,7 +1012,7 @@ class LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildAlbumsList(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     final albums = controller.visibleSortedAlbums;
@@ -1100,7 +1100,7 @@ class LibraryScreenState extends State<LibraryScreen> {
                       onLongPress: () =>
                           _showAlbumLongPressMenu(context, controller, album),
                       borderRadius: BorderRadius.circular(
-                        KazuPalette.radiusCompact,
+                        AudenicPalette.radiusCompact,
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -1112,7 +1112,7 @@ class LibraryScreenState extends State<LibraryScreen> {
                             ArtworkBox(
                               artworkPath: album.artworkPath,
                               size: 52,
-                              radius: KazuPalette.radiusCompact,
+                              radius: AudenicPalette.radiusCompact,
                               iconSize: 20,
                             ),
                             const SizedBox(width: 12),
@@ -1174,7 +1174,7 @@ class LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildArtistsList(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     final artists = controller.sortedArtists;
@@ -1235,7 +1235,7 @@ class LibraryScreenState extends State<LibraryScreen> {
                         ),
                       ),
                       borderRadius: BorderRadius.circular(
-                        KazuPalette.radiusCompact,
+                        AudenicPalette.radiusCompact,
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -1296,7 +1296,7 @@ class LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildFoldersTab(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     final folders = controller.folders;
@@ -1337,7 +1337,7 @@ class LibraryScreenState extends State<LibraryScreen> {
               ),
             ),
           ),
-          borderRadius: BorderRadius.circular(KazuPalette.radiusCompact),
+          borderRadius: BorderRadius.circular(AudenicPalette.radiusCompact),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
             child: Row(
@@ -1432,7 +1432,7 @@ class _CollectionRowCard extends StatelessWidget {
     final p = context.palette;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(KazuPalette.radiusCompact),
+      borderRadius: BorderRadius.circular(AudenicPalette.radiusCompact),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
         child: Row(
@@ -1442,7 +1442,7 @@ class _CollectionRowCard extends StatelessWidget {
                     ? ArtworkBox(
                         artworkPath: artworkPath,
                         size: 46,
-                        radius: KazuPalette.radiusControl,
+                        radius: AudenicPalette.radiusControl,
                         iconSize: 18,
                       )
                     : Container(
@@ -1451,7 +1451,7 @@ class _CollectionRowCard extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: p.subtle,
                           borderRadius: BorderRadius.circular(
-                            KazuPalette.radiusControl,
+                            AudenicPalette.radiusControl,
                           ),
                         ),
                         child: Icon(fallbackIcon, size: 20, color: p.iconIdle),

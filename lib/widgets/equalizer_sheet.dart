@@ -15,7 +15,7 @@ Future<void> showEqualizerSheet(BuildContext context) {
     useSafeArea: true,
     shape: RoundedRectangleBorder(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(KazuPalette.radiusSheet),
+        top: Radius.circular(AudenicPalette.radiusSheet),
       ),
       side: BorderSide(color: p.border, width: 1),
     ),
@@ -73,7 +73,7 @@ Future<void> showEqualizerSheet(BuildContext context) {
                         return InkWell(
                           onTap: () => controller.applyEqPreset(preset),
                           borderRadius: BorderRadius.circular(
-                            KazuPalette.radiusControl,
+                            AudenicPalette.radiusControl,
                           ),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
@@ -83,7 +83,7 @@ Future<void> showEqualizerSheet(BuildContext context) {
                             decoration: BoxDecoration(
                               color: selected ? p.brandAccent : p.canvas,
                               borderRadius: BorderRadius.circular(
-                                KazuPalette.radiusControl,
+                                AudenicPalette.radiusControl,
                               ),
                               border: Border.all(
                                 color: selected ? p.brandAccent : p.border,

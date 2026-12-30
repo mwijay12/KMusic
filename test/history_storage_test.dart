@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kazu_music/models/listening_history.dart';
-import 'package:kazu_music/services/storage_service.dart';
-import 'package:kazu_music/services/catalog_scan_service.dart';
+import 'package:audenic/models/listening_history.dart';
+import 'package:audenic/services/storage_service.dart';
+import 'package:audenic/services/catalog_scan_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -12,7 +12,7 @@ void main() {
 
   test('cache size tracks downloads only and clearing preserves catalog credits and genres', () async {
     SharedPreferences.setMockInitialValues({});
-    final dir = await Directory.systemTemp.createTemp('kmusic_metadata');
+    final dir = await Directory.systemTemp.createTemp('audenic_metadata');
     addTearDown(() => dir.delete(recursive: true));
     final prefs = await SharedPreferences.getInstance();
     final storage = StorageService(prefs, dir);
@@ -70,7 +70,7 @@ void main() {
     'full cache stops scans and lowering the limit reclaims space',
     () async {
       SharedPreferences.setMockInitialValues({});
-      final dir = await Directory.systemTemp.createTemp('kmusic_limit');
+      final dir = await Directory.systemTemp.createTemp('audenic_limit');
       addTearDown(() => dir.delete(recursive: true));
       final storage = StorageService(
         await SharedPreferences.getInstance(),
@@ -118,7 +118,7 @@ void main() {
     'cache budget removes paired downloads and protects user files',
     () async {
       SharedPreferences.setMockInitialValues({});
-      final dir = await Directory.systemTemp.createTemp('kmusic_cache');
+      final dir = await Directory.systemTemp.createTemp('audenic_cache');
       addTearDown(() => dir.delete(recursive: true));
       final prefs = await SharedPreferences.getInstance();
       final storage = StorageService(prefs, dir);
@@ -161,7 +161,7 @@ void main() {
   );
   test('legacy listening history survives compressed updates', () async {
     SharedPreferences.setMockInitialValues({});
-    final directory = await Directory.systemTemp.createTemp('kmusic_history');
+    final directory = await Directory.systemTemp.createTemp('audenic_history');
     addTearDown(() => directory.delete(recursive: true));
     final storage = StorageService(
       await SharedPreferences.getInstance(),
@@ -179,7 +179,7 @@ void main() {
         playedAt: DateTime.utc(2026, 1, 1, 0, index),
       ),
     );
-    final file = File('${directory.path}/kazu_listening_history.json');
+    final file = File('${directory.path}/audenic_listening_history.json');
     final legacy = jsonEncode(events.map((event) => event.toJson()).toList());
     await file.writeAsString(legacy);
 
@@ -228,7 +228,7 @@ void main() {
     'cacheBreakdown tracks animated covers, lyrics and artist photos separately and clears individually',
     () async {
       SharedPreferences.setMockInitialValues({});
-      final dir = await Directory.systemTemp.createTemp('kmusic_cat_cache');
+      final dir = await Directory.systemTemp.createTemp('audenic_cat_cache');
       addTearDown(() => dir.delete(recursive: true));
       final prefs = await SharedPreferences.getInstance();
       final storage = StorageService(prefs, dir);
@@ -336,7 +336,7 @@ void main() {
     'per-category cache limits enforce budgets independently and persist in portable settings',
     () async {
       SharedPreferences.setMockInitialValues({});
-      final dir = await Directory.systemTemp.createTemp('kmusic_cat_limits');
+      final dir = await Directory.systemTemp.createTemp('audenic_cat_limits');
       addTearDown(() => dir.delete(recursive: true));
       final prefs = await SharedPreferences.getInstance();
       final storage = StorageService(prefs, dir);
@@ -411,7 +411,7 @@ void main() {
     'on-demand downloads automatically evict oldest unused files in that category while background scans stop cleanly',
     () async {
       SharedPreferences.setMockInitialValues({});
-      final dir = await Directory.systemTemp.createTemp('kmusic_lru_evict');
+      final dir = await Directory.systemTemp.createTemp('audenic_lru_evict');
       addTearDown(() => dir.delete(recursive: true));
       final storage = StorageService(
         await SharedPreferences.getInstance(),

@@ -92,6 +92,17 @@ class MusicController extends ChangeNotifier {
     _bindStreams();
   }
 
+  /// Called whenever local library playback starts or resumes, so online
+  /// radio can stop cleanly and the two never play over each other.
+  VoidCallback? onLocalPlaybackStarted;
+
+  Future<void> pauseLocalPlayback() async {
+    if (!_audioHandler.isPlaybackRunning) return;
+    try {
+      await _audioHandler.pause();
+    } catch (_) {}
+  }
+
   final StorageService _storage;
   final Duration _lyricsAutoDownloadDelay;
   final Duration _startupScanDelay;
@@ -313,7 +324,7 @@ class MusicController extends ChangeNotifier {
   }
 
   final LibraryScanner _scanner;
-  final KazuAudioHandler _audioHandler;
+  final AudenicAudioHandler _audioHandler;
   final LyricsService _lyricsService;
   final ArtworkPaletteService _paletteService;
   final CatalogScanService _catalogScanService;
@@ -3070,6 +3081,7 @@ class MusicController extends ChangeNotifier {
     PlaybackSource? source,
   }) async {
     if (tracks.isEmpty) return;
+    onLocalPlaybackStarted?.call();
     _playbackSource = source;
 
     // Zero synchronous disk I/O on tap; missing files are handled safely on
@@ -4648,7 +4660,7 @@ class MusicController extends ChangeNotifier {
   }
 
   static const MethodChannel _mediaScannerChannel = MethodChannel(
-    'com.kazu.music/media_scanner',
+    'com.audenic.player/media_scanner',
   );
 
   Future<void> _notifyMediaScanner(List<String> paths) async {
@@ -7134,6 +7146,7 @@ class MusicController extends ChangeNotifier {
     if (!_audioHandler.hasLoadedAudio && !_audioHandler.isMutatingQueue) {
       final track = _currentTrack ?? _audioHandler.currentTrack;
       if (track == null) return;
+      onLocalPlaybackStarted?.call();
       _currentTrack = track;
       final queue = _audioHandler.currentTracks;
       final index = queue.indexWhere((item) => item.id == track.id);
@@ -7151,6 +7164,7 @@ class MusicController extends ChangeNotifier {
       }
       return;
     }
+    onLocalPlaybackStarted?.call();
     try {
       await _audioHandler.play();
     } catch (_) {

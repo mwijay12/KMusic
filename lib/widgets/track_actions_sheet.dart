@@ -37,7 +37,7 @@ Future<void> showTrackActionsSheet(
     useSafeArea: true,
     shape: RoundedRectangleBorder(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(KazuPalette.radiusSheet),
+        top: Radius.circular(AudenicPalette.radiusSheet),
       ),
       side: BorderSide(color: p.border, width: 1),
     ),
@@ -277,7 +277,7 @@ Future<void> openTrackArtist(BuildContext context, AudioTrack track) async {
       useSafeArea: true,
       shape: RoundedRectangleBorder(
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(KazuPalette.radiusSheet),
+          top: Radius.circular(AudenicPalette.radiusSheet),
         ),
         side: BorderSide(color: p.border, width: 1),
       ),
@@ -309,7 +309,7 @@ Future<void> openTrackArtist(BuildContext context, AudioTrack track) async {
                       return InkWell(
                         onTap: () => Navigator.pop(ctx, credit.id),
                         borderRadius: BorderRadius.circular(
-                          KazuPalette.radiusCompact,
+                          AudenicPalette.radiusCompact,
                         ),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -426,7 +426,7 @@ Future<void> pickPlaylistForTrack(
           leading: ArtworkBox(
             artworkPath: resolvePlaylistCoverPath(controller, pl),
             size: 42,
-            radius: KazuPalette.radiusCompact,
+            radius: AudenicPalette.radiusCompact,
             iconSize: 18,
           ),
         ),
@@ -439,7 +439,7 @@ Future<void> pickPlaylistForTrack(
           height: 42,
           decoration: BoxDecoration(
             color: p.subtle,
-            borderRadius: BorderRadius.circular(KazuPalette.radiusCompact),
+            borderRadius: BorderRadius.circular(AudenicPalette.radiusCompact),
           ),
           child: Icon(Icons.add_rounded, size: 20, color: p.iconActive),
         ),

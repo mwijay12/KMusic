@@ -655,7 +655,7 @@ Future<int> rewriteVerifiedAudioFile(
   if (original.type != FileSystemEntityType.file) {
     throw const FileSystemException('Audio file not found on storage');
   }
-  final temp = await file.parent.createTemp('.kazu-tags-');
+  final temp = await file.parent.createTemp('.audenic-tags-');
   try {
     final staged = File(p.join(temp.path, p.basename(file.path)));
     await rewrite(file, staged);
@@ -690,8 +690,8 @@ Future<int> rewriteVerifiedAudioFile(
   }
 }
 
-const _releaseTypePrefix = 'KMusic release type: ';
-const _legacyReleaseTypePrefix = 'Kazu Music release type: ';
+const _releaseTypePrefix = 'Audenic release type: ';
+const _legacyReleaseTypePrefix = 'Audenic Music release type: ';
 
 int? editableTagYear(AudioMetadata tags) {
   final year = tags.year?.year;
@@ -715,7 +715,7 @@ String? embeddedReleaseType(ParserTag tags) {
           .lastOrNull,
     VorbisMetadata() =>
       tags.description.map(_releaseTypeFromLine).whereType<String>().lastOrNull,
-    ApeMetadata() => tags.unknowns['KAZU_RELEASE_TYPE'],
+    ApeMetadata() => tags.unknowns['AUDENIC_RELEASE_TYPE'],
     RiffMetadata() => tags.unknowns['IKRT'],
     _ => null,
   };
@@ -737,8 +737,8 @@ void setEmbeddedReleaseType(ParserTag tags, String? value) {
       );
       if (marker != null) tags.description.add(marker);
     case ApeMetadata():
-      tags.unknowns.remove('KAZU_RELEASE_TYPE');
-      if (value != null) tags.unknowns['KAZU_RELEASE_TYPE'] = value;
+      tags.unknowns.remove('AUDENIC_RELEASE_TYPE');
+      if (value != null) tags.unknowns['AUDENIC_RELEASE_TYPE'] = value;
     case RiffMetadata():
       tags.unknowns.remove('IKRT');
       if (value != null) tags.unknowns['IKRT'] = value;

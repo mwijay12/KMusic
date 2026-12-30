@@ -21,7 +21,7 @@ void showCleanToast(BuildContext context, String message) {
         elevation: 0,
         margin: const EdgeInsets.all(16),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(KazuPalette.radiusCard),
+          borderRadius: BorderRadius.circular(AudenicPalette.radiusCard),
           side: BorderSide(color: p.border, width: 1),
         ),
         duration: const Duration(seconds: 2),

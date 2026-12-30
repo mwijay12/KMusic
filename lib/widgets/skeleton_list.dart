@@ -88,7 +88,7 @@ class _ShimmerSweepState extends State<ShimmerSweep>
   }
 }
 
-/// Clean unboxed skeleton placeholder matching Kazu's Music's AMOLED layout
+/// Clean unboxed skeleton placeholder matching Audenic's Music's AMOLED layout
 /// with synchronized directional shimmer and subtle hairline dividers.
 class SkeletonList extends StatelessWidget {
   const SkeletonList({
@@ -112,7 +112,7 @@ class SkeletonList extends StatelessWidget {
     );
   }
 
-  Widget _buildListSkeleton(KazuPalette p) {
+  Widget _buildListSkeleton(AudenicPalette p) {
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 96),
@@ -126,7 +126,7 @@ class SkeletonList extends StatelessWidget {
     );
   }
 
-  Widget _buildHomeSkeleton(KazuPalette p) {
+  Widget _buildHomeSkeleton(AudenicPalette p) {
     final quickCount = itemCount.clamp(1, 4);
     return ListView(
       physics: const NeverScrollableScrollPhysics(),

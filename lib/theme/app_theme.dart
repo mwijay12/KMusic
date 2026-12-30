@@ -15,8 +15,8 @@ const kSystemBarStyle = SystemUiOverlayStyle(
 );
 
 /// Keep the system bars stable even on routes without a Material AppBar.
-class KMusicSystemBars extends StatelessWidget {
-  const KMusicSystemBars({super.key, required this.child});
+class AudenicSystemBars extends StatelessWidget {
+  const AudenicSystemBars({super.key, required this.child});
 
   final Widget child;
 
@@ -30,44 +30,47 @@ class KMusicSystemBars extends StatelessWidget {
   }
 }
 
-/// Builds Material ThemeData adhering strictly to clean-ui geometric radii,
-/// monochrome typography, and 60-30-10 surfaces.
-ThemeData buildKazuTheme(KazuPalette p) {
+/// Audenic's Material 3 theme: obsidian surfaces, warm ivory typography,
+/// champagne-gold accents, and softened premium geometry.
+ThemeData buildAudenicTheme(AudenicPalette p) {
   final brightness = p.isDark ? Brightness.dark : Brightness.light;
   final baseTextTheme = ThemeData(brightness: brightness).textTheme;
+  final radius = AudenicPalette.radiusControl;
 
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
+    fontFamily: 'Inter',
     scaffoldBackgroundColor: p.canvas,
     canvasColor: p.canvas,
     dividerColor: p.border,
-    splashColor: p.subtle,
+    splashColor: p.accentSoft,
     highlightColor: Colors.transparent,
-    extensions: [KazuThemeExtension(p)],
+    extensions: [AudenicThemeExtension(p)],
     colorScheme: ColorScheme(
       brightness: brightness,
       primary: p.brandAccent,
       onPrimary: p.onAccent,
       secondary: p.brandAccent,
       onSecondary: p.onAccent,
-      error: p.textPrimary,
-      onError: p.surface,
+      error: const Color(0xFFE87C7C),
+      onError: p.canvas,
       surface: p.surface,
       onSurface: p.textPrimary,
       outline: p.border,
     ),
     textTheme: baseTextTheme.copyWith(
       headlineSmall: TextStyle(
-        fontSize: 24,
+        fontSize: 25,
         fontWeight: FontWeight.w700,
         color: p.textPrimary,
-        letterSpacing: -0.3,
+        letterSpacing: -0.5,
       ),
       titleLarge: TextStyle(
-        fontSize: 18,
+        fontSize: 19,
         fontWeight: FontWeight.w600,
         color: p.textPrimary,
+        letterSpacing: -0.2,
       ),
       titleMedium: TextStyle(
         fontSize: 15,
@@ -104,10 +107,10 @@ ThemeData buildKazuTheme(KazuPalette p) {
         backgroundColor: p.brandAccent,
         foregroundColor: p.onAccent,
         elevation: 0,
-        minimumSize: const Size(0, 44),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        minimumSize: const Size(0, 46),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+          borderRadius: BorderRadius.circular(radius),
         ),
         textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
       ),
@@ -117,21 +120,21 @@ ThemeData buildKazuTheme(KazuPalette p) {
         foregroundColor: p.textPrimary,
         backgroundColor: p.surface,
         elevation: 0,
-        minimumSize: const Size(0, 44),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        minimumSize: const Size(0, 46),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         side: BorderSide(color: p.border, width: 1),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+          borderRadius: BorderRadius.circular(radius),
         ),
         textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: p.textPrimary,
+        foregroundColor: p.brandAccent,
         minimumSize: const Size(44, 44),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+          borderRadius: BorderRadius.circular(radius),
         ),
         textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
       ),
@@ -140,18 +143,18 @@ ThemeData buildKazuTheme(KazuPalette p) {
       filled: true,
       fillColor: p.surface,
       isDense: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       hintStyle: TextStyle(color: p.textMuted, fontSize: 14),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+        borderRadius: BorderRadius.circular(radius),
         borderSide: BorderSide(color: p.inputBorder, width: 1),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+        borderRadius: BorderRadius.circular(radius),
         borderSide: BorderSide(color: p.inputBorder, width: 1),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+        borderRadius: BorderRadius.circular(radius),
         borderSide: BorderSide(color: p.brandAccent, width: 1.5),
       ),
     ),
@@ -160,7 +163,7 @@ ThemeData buildKazuTheme(KazuPalette p) {
       activeTrackColor: p.brandAccent,
       inactiveTrackColor: p.subtle,
       thumbColor: p.textPrimary,
-      overlayColor: p.brandAccent.withValues(alpha: 0.14),
+      overlayColor: p.accentSoft,
       trackHeight: 3,
       thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
     ),
@@ -180,7 +183,7 @@ ThemeData buildKazuTheme(KazuPalette p) {
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(KazuPalette.radiusCard),
+        borderRadius: BorderRadius.circular(AudenicPalette.radiusCard),
         side: BorderSide(color: p.border, width: 1),
       ),
     ),

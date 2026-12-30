@@ -372,7 +372,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                                   if (widget.isFavorites) {
                                     return LikedSongsArtwork(
                                       size: artSize,
-                                      radius: KazuPalette.radiusControl,
+                                      radius: AudenicPalette.radiusControl,
                                     );
                                   }
                                   return GestureDetector(
@@ -386,7 +386,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                                     child: ArtworkBox(
                                       artworkPath: effectiveArt,
                                       size: artSize,
-                                      radius: KazuPalette.radiusControl,
+                                      radius: AudenicPalette.radiusControl,
                                       iconSize: 54,
                                     ),
                                   );
@@ -545,7 +545,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                               _toggleSelection(track.id);
                             },
                             borderRadius: BorderRadius.circular(
-                              KazuPalette.radiusCompact,
+                              AudenicPalette.radiusCompact,
                             ),
                             child: Container(
                               constraints: const BoxConstraints(minHeight: 58),
@@ -559,7 +559,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                                         alpha: selected ? 0.85 : 0.65,
                                       ),
                                       borderRadius: BorderRadius.circular(
-                                        KazuPalette.radiusCompact,
+                                        AudenicPalette.radiusCompact,
                                       ),
                                     )
                                   : null,
@@ -593,7 +593,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                                   ArtworkBox(
                                     artworkPath: track.artworkPath,
                                     size: 46,
-                                    radius: KazuPalette.radiusCompact,
+                                    radius: AudenicPalette.radiusCompact,
                                     iconSize: 18,
                                   ),
                                   const SizedBox(width: 12),

@@ -13,11 +13,11 @@ enum PlayerBackgroundStyle {
   final String subtitle;
 }
 
-/// Clean UI tokens tuned for a monochrome AMOLED Dark aesthetic
-/// (`#000000` canvas, `#0E0E11` surfaces, `#FFFFFF` accent, monochrome text).
+/// Audenic design tokens — obsidian surfaces, warm ivory type, and a
+/// champagne-gold signature accent for a refined, premium feel.
 @immutable
-class KazuPalette {
-  const KazuPalette({
+class AudenicPalette {
+  const AudenicPalette({
     required this.isDark,
     required this.canvas,
     required this.surface,
@@ -34,6 +34,11 @@ class KazuPalette {
     required this.brandAccent,
     required this.brandAccentPressed,
     required this.onAccent,
+    this.accentSoft = const Color(0x26E8C17B),
+    this.accentGlow = const Color(0x40E8C17B),
+    this.heroTop = const Color(0xFF1C1710),
+    this.heroBottom = const Color(0xFF0A0A0D),
+    this.radiusScale = 1.0,
   });
 
   final bool isDark;
@@ -52,73 +57,86 @@ class KazuPalette {
   final Color brandAccent;
   final Color brandAccentPressed;
   final Color onAccent;
+  final Color accentSoft;
+  final Color accentGlow;
+  final Color heroTop;
+  final Color heroBottom;
+  final double radiusScale;
 
-  static const amoledDark = KazuPalette(
+  static const amoledDark = AudenicPalette(
     isDark: true,
-    canvas: Color(0xFF000000),
-    surface: Color(0xFF0E0E11),
-    subtle: Color(0xFF18181D),
-    border: Color(0xFF22242C),
-    inputBorder: Color(0xFF2E313D),
-    textPrimary: Color(0xFFFFFFFF),
-    textBody: Color(0xFFD4D4D8),
-    textMuted: Color(0xFF9CA3AF),
-    iconIdle: Color(0xFF71717A),
-    iconActive: Color(0xFFFFFFFF),
-    toastBg: Color(0xFF18181D),
-    toastText: Color(0xFFFFFFFF),
-    brandAccent: Color(0xFFFFFFFF),
-    brandAccentPressed: Color(0xFFE4E4E7),
-    onAccent: Color(0xFF000000),
+    canvas: Color(0xFF07080B),
+    surface: Color(0xFF111318),
+    subtle: Color(0xFF1A1D25),
+    border: Color(0xFF252934),
+    inputBorder: Color(0xFF343A48),
+    textPrimary: Color(0xFFF8F6F1),
+    textBody: Color(0xFFD8D7D2),
+    textMuted: Color(0xFF999DA8),
+    iconIdle: Color(0xFF727784),
+    iconActive: Color(0xFFF8F6F1),
+    toastBg: Color(0xFF1B1E26),
+    toastText: Color(0xFFF8F6F1),
+    brandAccent: Color(0xFFE8C17B),
+    brandAccentPressed: Color(0xFFD5AC64),
+    onAccent: Color(0xFF16120A),
+    accentSoft: Color(0x26E8C17B),
+    accentGlow: Color(0x3DE8C17B),
+    heroTop: Color(0xFF21190F),
+    heroBottom: Color(0xFF0A0B0F),
   );
 
-  static const light = KazuPalette(
+  static const light = AudenicPalette(
     isDark: false,
-    canvas: Color(0xFFF8FAFC),
+    canvas: Color(0xFFF7F6F3),
     surface: Color(0xFFFFFFFF),
-    subtle: Color(0xFFF1F5F9),
-    border: Color(0xFFE2E8F0),
-    inputBorder: Color(0xFFCBD5E1),
-    textPrimary: Color(0xFF0F172A),
-    textBody: Color(0xFF334155),
-    textMuted: Color(0xFF64748B),
-    iconIdle: Color(0xFF94A3B8),
-    iconActive: Color(0xFF475569),
-    toastBg: Color(0xFF0F172A),
-    toastText: Color(0xFFF1F5F9),
-    brandAccent: Color(0xFF0F172A),
-    brandAccentPressed: Color(0xFF1E293B),
+    subtle: Color(0xFFEFEDE8),
+    border: Color(0xFFE3DFD6),
+    inputBorder: Color(0xFFCEC8BB),
+    textPrimary: Color(0xFF17161A),
+    textBody: Color(0xFF3D3B42),
+    textMuted: Color(0xFF6F6D76),
+    iconIdle: Color(0xFF98959E),
+    iconActive: Color(0xFF48454E),
+    toastBg: Color(0xFF1B1A1E),
+    toastText: Color(0xFFF8F6F1),
+    brandAccent: Color(0xFFB38336),
+    brandAccentPressed: Color(0xFF9A6E29),
     onAccent: Color(0xFFFFFFFF),
+    accentSoft: Color(0x22B38336),
+    accentGlow: Color(0x30B38336),
+    heroTop: Color(0xFFF5ECD9),
+    heroBottom: Color(0xFFF7F6F3),
   );
 
   Color albumTintOverlay(Color color) =>
       color.withValues(alpha: isDark ? 0.42 : 0.18);
 
-  static const double radiusCompact = 6;
-  static const double radiusControl = 8;
-  static const double radiusCard = 12;
-  static const double radiusSheet = 16;
+  static const double radiusCompact = 8;
+  static const double radiusControl = 12;
+  static const double radiusCard = 18;
+  static const double radiusSheet = 24;
 }
 
-class KazuThemeExtension extends ThemeExtension<KazuThemeExtension> {
-  const KazuThemeExtension(this.palette);
+class AudenicThemeExtension extends ThemeExtension<AudenicThemeExtension> {
+  const AudenicThemeExtension(this.palette);
 
-  final KazuPalette palette;
+  final AudenicPalette palette;
 
   @override
-  KazuThemeExtension copyWith({KazuPalette? palette}) {
-    return KazuThemeExtension(palette ?? this.palette);
+  AudenicThemeExtension copyWith({AudenicPalette? palette}) {
+    return AudenicThemeExtension(palette ?? this.palette);
   }
 
   @override
-  KazuThemeExtension lerp(ThemeExtension<KazuThemeExtension>? other, double t) {
-    if (other is! KazuThemeExtension) return this;
+  AudenicThemeExtension lerp(ThemeExtension<AudenicThemeExtension>? other, double t) {
+    if (other is! AudenicThemeExtension) return this;
     return t < 0.5 ? this : other;
   }
 }
 
-extension KazuPaletteContext on BuildContext {
-  KazuPalette get palette =>
-      Theme.of(this).extension<KazuThemeExtension>()?.palette ??
-      KazuPalette.amoledDark;
+extension AudenicPaletteContext on BuildContext {
+  AudenicPalette get palette =>
+      Theme.of(this).extension<AudenicThemeExtension>()?.palette ??
+      AudenicPalette.amoledDark;
 }

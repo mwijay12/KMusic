@@ -1393,7 +1393,7 @@ class AnimatedAlbumCanvas extends StatelessWidget {
     required this.customCanvasPath,
     required this.isPlaying,
     required this.size,
-    this.radius = KazuPalette.radiusCard,
+    this.radius = AudenicPalette.radiusCard,
     this.fallbackCanvasUrl,
     this.deferVideo = false,
     this.tall = false,
@@ -1469,7 +1469,7 @@ class AnimatedAlbumCanvas extends StatelessWidget {
     );
   }
 
-  Widget _staticArtwork(BuildContext context, KazuPalette p, bool hasArt) {
+  Widget _staticArtwork(BuildContext context, AudenicPalette p, bool hasArt) {
     if (!hasArt) {
       return Center(
         child: Icon(Icons.music_note_rounded, size: 56, color: p.iconIdle),

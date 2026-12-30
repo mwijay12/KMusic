@@ -1,4 +1,4 @@
-package com.kazu.music.kazu_music
+package com.audenic.player
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -68,7 +68,7 @@ class MainActivity : AudioServiceActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
-        wifiChannel = MethodChannel(messenger, "kmusic/wifi").apply {
+        wifiChannel = MethodChannel(messenger, "audenic/wifi").apply {
             setMethodCallHandler { _, result -> result.success(wifiActive()) }
         }
         if (Build.VERSION.SDK_INT >= 24 && !networkCallbackRegistered) {
@@ -80,7 +80,7 @@ class MainActivity : AudioServiceActivity() {
         // A slow remote seek must not block local frame reads or media scans.
         MethodChannel(
             messenger,
-            "com.kazu.music/motion_frame",
+            "com.audenic.player/motion_frame",
             StandardMethodCodec.INSTANCE,
             messenger.makeBackgroundTaskQueue()
         ).setMethodCallHandler { call, result ->
@@ -94,7 +94,7 @@ class MainActivity : AudioServiceActivity() {
 
         MethodChannel(
             messenger,
-            "com.kazu.music/media_scanner",
+            "com.audenic.player/media_scanner",
             StandardMethodCodec.INSTANCE,
             messenger.makeBackgroundTaskQueue()
         ).setMethodCallHandler { call, result ->
@@ -122,7 +122,7 @@ class MainActivity : AudioServiceActivity() {
 
         MethodChannel(
             messenger,
-            "com.kazu.music/system_volume"
+            "com.audenic.player/system_volume"
         ).setMethodCallHandler { call, result ->
             val audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
             if (audioManager == null) {
@@ -145,7 +145,7 @@ class MainActivity : AudioServiceActivity() {
 
         EventChannel(
             messenger,
-            "com.kazu.music/system_volume_events"
+            "com.audenic.player/system_volume_events"
         ).setStreamHandler(object : EventChannel.StreamHandler {
             private var receiver: BroadcastReceiver? = null
 

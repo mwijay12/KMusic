@@ -16,8 +16,8 @@ import '../models/audio_track.dart';
 
 enum SleepTimerMode { off, minutes, endOfTrack }
 
-class KazuAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
-  KazuAudioHandler({
+class AudenicAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
+  AudenicAudioHandler({
     AudioPlayer? player,
     Future<bool> Function()? focusRequester,
     Duration startupCommandTimeout = const Duration(seconds: 2),
@@ -59,7 +59,7 @@ class KazuAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
     final o = _options;
     if (o == null || !Platform.isAndroid) return;
     unawaited(
-      const MethodChannel('kmusic/output')
+      const MethodChannel('audenic/output')
           .invokeMethod<void>('set', {
             'mono': o.flag('mono'),
             'fade': _sleepMode == SleepTimerMode.endOfTrack
@@ -79,7 +79,7 @@ class KazuAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   void _report(String operation, [Object? error]) {
     final reason = error is PlatformException ? error.code : error?.runtimeType;
     _lastPlaybackError = reason == null ? operation : '$operation ($reason)';
-    debugPrint('KMusic: $_lastPlaybackError');
+    debugPrint('Audenic: $_lastPlaybackError');
   }
 
   final Duration _startupCommandTimeout;
@@ -435,7 +435,7 @@ class KazuAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
     if (event.begin) {
       switch (event.type) {
         case AudioInterruptionType.duck:
-          // Never lower KMusic's volume when another app ducks.
+          // Never lower Audenic's volume when another app ducks.
           if (_player.volume < 1.0 && !_suppressIndexEvents) {
             unawaited(_player.setVolume(1.0).catchError((_) {}));
           }
@@ -474,7 +474,7 @@ class KazuAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   }
 
   /// Re-asserts full 1.0 player volume and re-acquires audio focus when the
-  /// user returns to KMusic so sound is never left lowered by another app.
+  /// user returns to Audenic so sound is never left lowered by another app.
   Future<void> restoreFullVolumeAndFocus() async {
     if (_suppressIndexEvents) return;
     try {

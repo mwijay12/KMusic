@@ -47,7 +47,7 @@ class RewindArtistAvatar extends StatelessWidget {
     );
   }
 
-  Widget _fallback(KazuPalette p) {
+  Widget _fallback(AudenicPalette p) {
     return Center(
       child: Icon(Icons.person_rounded, size: iconSize, color: p.iconIdle),
     );

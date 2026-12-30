@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kazu_music/widgets/confirm_removal.dart';
+import 'package:audenic/widgets/confirm_removal.dart';
 
 void main() {
   testWidgets('only explicit confirmation permits removal', (tester) async {

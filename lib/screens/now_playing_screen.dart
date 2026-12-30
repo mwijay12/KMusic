@@ -146,8 +146,8 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
     return '$mm:$ss';
   }
 
-  KazuPalette _playerControlsPalette(
-    KazuPalette base,
+  AudenicPalette _playerControlsPalette(
+    AudenicPalette base,
     PlayerBackgroundStyle style,
     List<Color> coverColors,
   ) {
@@ -204,7 +204,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
       return base.textPrimary;
     }
 
-    return KazuPalette(
+    return AudenicPalette(
       isDark: base.isDark,
       canvas: base.canvas,
       surface: base.surface,
@@ -283,7 +283,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
     );
   }
 
-  Widget _trackOptions(BuildContext context, AudioTrack track, KazuPalette p) =>
+  Widget _trackOptions(BuildContext context, AudioTrack track, AudenicPalette p) =>
       IconButton(
         onPressed: () =>
             showTrackActionsSheet(context, track, showSleepTimer: true),
@@ -293,7 +293,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
   Widget _buildUtilityBar(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     return Padding(
@@ -325,7 +325,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
   Widget _buildSyncedLyricsWidget(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     return SyncedLyricsView(
@@ -384,7 +384,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
   ) => openTrackArtist(context, track);
 
   Widget _buildSeekBar(
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
     AudioTrack track,
   ) {
@@ -471,7 +471,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
   }
 
   Widget _buildTransportRow(
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller, {
     required bool compact,
   }) {
@@ -563,8 +563,8 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
   }
 
   /// Always keeps buttons, icons, and text crisp white in Full Art mode.
-  KazuPalette _fullArtControlsPalette(KazuPalette base, Color bgColor) {
-    return KazuPalette(
+  AudenicPalette _fullArtControlsPalette(AudenicPalette base, Color bgColor) {
+    return AudenicPalette(
       isDark: true,
       canvas: bgColor,
       surface: base.surface,
@@ -586,7 +586,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
   Widget _buildFullArtScaffold(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     AudioTrack track,
     MusicController controller,
   ) {
@@ -738,7 +738,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
   Widget _buildFullArtPortraitView(
     BuildContext context,
-    KazuPalette fp,
+    AudenicPalette fp,
     AudioTrack track,
     MusicController controller,
     EdgeBlendPalette blendPalette,
@@ -846,7 +846,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
           const Spacer(flex: 1),
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(KazuPalette.radiusCard),
+              borderRadius: BorderRadius.circular(AudenicPalette.radiusCard),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.32),
@@ -858,7 +858,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
             child: ArtworkBox(
               artworkPath: track.artworkPath,
               size: artSize,
-              radius: KazuPalette.radiusCard,
+              radius: AudenicPalette.radiusCard,
               iconSize: (artSize * 0.2).clamp(28.0, 56.0),
             ),
           ),
@@ -881,7 +881,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
   Widget _buildFullArtWideView(
     BuildContext context,
-    KazuPalette fp,
+    AudenicPalette fp,
     AudioTrack track,
     MusicController controller,
     Widget? motion,
@@ -910,7 +910,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                   child: motion != null
                       ? ClipRRect(
                           borderRadius: BorderRadius.circular(
-                            KazuPalette.radiusCard,
+                            AudenicPalette.radiusCard,
                           ),
                           child: SizedBox(
                             width: artSize * 0.78,
@@ -923,7 +923,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                       : ArtworkBox(
                           artworkPath: track.artworkPath,
                           size: artSize,
-                          radius: KazuPalette.radiusCard,
+                          radius: AudenicPalette.radiusCard,
                           iconSize: 52,
                         ),
                 ),
@@ -952,7 +952,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
   List<Widget> _playbackControls(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     AudioTrack track,
     MusicController controller, {
     bool compact = false,
@@ -970,7 +970,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                 InkWell(
                   onTap: () => _openAlbum(context, controller, track),
                   borderRadius: BorderRadius.circular(
-                    KazuPalette.radiusCompact,
+                    AudenicPalette.radiusCompact,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 2),
@@ -990,7 +990,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                 InkWell(
                   onTap: () => _openArtist(context, controller, track),
                   borderRadius: BorderRadius.circular(
-                    KazuPalette.radiusCompact,
+                    AudenicPalette.radiusCompact,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 2),
@@ -1045,7 +1045,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
   Widget _buildFullArtControls(
     BuildContext context,
-    KazuPalette fp,
+    AudenicPalette fp,
     AudioTrack track,
     MusicController controller, {
     bool compact = false,
@@ -1074,7 +1074,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
   Widget _buildFullArtLyricsView(
     BuildContext context,
-    KazuPalette base,
+    AudenicPalette base,
     AudioTrack track,
     MusicController controller,
     EdgeInsets padding,
@@ -1100,7 +1100,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
           ArtworkBox(
             artworkPath: track.artworkPath,
             size: 42,
-            radius: KazuPalette.radiusControl,
+            radius: AudenicPalette.radiusControl,
             iconSize: 20,
           ),
           const SizedBox(width: 12),
@@ -1171,7 +1171,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                             ArtworkBox(
                               artworkPath: track.artworkPath,
                               size: (size.height * 0.28).clamp(110.0, 200.0),
-                              radius: KazuPalette.radiusCard,
+                              radius: AudenicPalette.radiusCard,
                               iconSize: 40,
                             ),
                             const SizedBox(height: 14),
@@ -1229,7 +1229,7 @@ class _UtilityButton extends StatelessWidget {
     this.active = false,
   });
 
-  final KazuPalette palette;
+  final AudenicPalette palette;
   final IconData icon;
   final String label;
   final VoidCallback onTap;
@@ -1240,7 +1240,7 @@ class _UtilityButton extends StatelessWidget {
     final p = palette;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+      borderRadius: BorderRadius.circular(AudenicPalette.radiusControl),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         child: Row(

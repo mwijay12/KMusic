@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kazu_music/models/listening_history.dart';
-import 'package:kazu_music/models/playlist.dart';
-import 'package:kazu_music/services/storage_service.dart';
+import 'package:audenic/models/listening_history.dart';
+import 'package:audenic/models/playlist.dart';
+import 'package:audenic/services/storage_service.dart';
 
 void main() {
   group('ReplayStats & Backup', () {

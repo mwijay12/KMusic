@@ -50,13 +50,13 @@ class MiniPlayer extends StatelessWidget {
         color: tint == null
             ? p.surface
             : Color.alphaBlend(p.albumTintOverlay(tint), p.canvas),
-        borderRadius: BorderRadius.circular(KazuPalette.radiusCard),
+        borderRadius: BorderRadius.circular(AudenicPalette.radiusCard),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(KazuPalette.radiusCard),
+          borderRadius: BorderRadius.circular(AudenicPalette.radiusCard),
           child: Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(KazuPalette.radiusCard),
+              borderRadius: BorderRadius.circular(AudenicPalette.radiusCard),
               border: Border.all(color: p.border, width: 1),
             ),
             clipBehavior: Clip.antiAlias,
@@ -87,7 +87,7 @@ class MiniPlayer extends StatelessWidget {
                                   ArtworkBox(
                                     artworkPath: track.artworkPath,
                                     size: compact ? 38 : 42,
-                                    radius: KazuPalette.radiusCompact,
+                                    radius: AudenicPalette.radiusCompact,
                                     iconSize: 18,
                                   ),
                                   SizedBox(width: compact ? 8 : 10),

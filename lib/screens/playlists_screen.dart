@@ -270,7 +270,7 @@ class _PlaylistCard extends StatelessWidget {
     final p = context.palette;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(KazuPalette.radiusCompact),
+      borderRadius: BorderRadius.circular(AudenicPalette.radiusCompact),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
         child: Row(

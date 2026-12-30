@@ -758,7 +758,7 @@ class _ArtistDetailScreenState extends State<ArtistDetailScreen> {
                         _toggleSelection(track.id);
                       },
                       borderRadius: BorderRadius.circular(
-                        KazuPalette.radiusCompact,
+                        AudenicPalette.radiusCompact,
                       ),
                       child: Container(
                         constraints: const BoxConstraints(minHeight: 56),
@@ -772,7 +772,7 @@ class _ArtistDetailScreenState extends State<ArtistDetailScreen> {
                                   alpha: selected ? 0.85 : 0.65,
                                 ),
                                 borderRadius: BorderRadius.circular(
-                                  KazuPalette.radiusCompact,
+                                  AudenicPalette.radiusCompact,
                                 ),
                               )
                             : null,
@@ -818,7 +818,7 @@ class _ArtistDetailScreenState extends State<ArtistDetailScreen> {
                             ArtworkBox(
                               artworkPath: track.artworkPath,
                               size: 42,
-                              radius: KazuPalette.radiusCompact,
+                              radius: AudenicPalette.radiusCompact,
                               iconSize: 16,
                             ),
                             const SizedBox(width: 10),
@@ -985,10 +985,10 @@ class _HeroOverlayButton extends StatelessWidget {
       message: tooltip,
       child: Material(
         color: Colors.black.withValues(alpha: 0.45),
-        borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+        borderRadius: BorderRadius.circular(AudenicPalette.radiusControl),
         child: InkWell(
           onTap: loading ? null : onTap,
-          borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+          borderRadius: BorderRadius.circular(AudenicPalette.radiusControl),
           child: SizedBox(
             width: 40,
             height: 40,

@@ -723,7 +723,7 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen> {
                                       ? maxByWidth
                                       : maxByHeight;
                                   final artSize = raw.clamp(170.0, 300.0);
-                                  const artRadius = KazuPalette.radiusControl;
+                                  const artRadius = AudenicPalette.radiusControl;
                                   return ArtworkBox(
                                     artworkPath: effectiveArt,
                                     size: artSize,
@@ -802,7 +802,7 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen> {
                         _toggleSelection(track.id);
                       },
                       borderRadius: BorderRadius.circular(
-                        KazuPalette.radiusCompact,
+                        AudenicPalette.radiusCompact,
                       ),
                       child: Container(
                         constraints: const BoxConstraints(minHeight: 56),
@@ -816,7 +816,7 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen> {
                                   alpha: selected ? 0.85 : 0.65,
                                 ),
                                 borderRadius: BorderRadius.circular(
-                                  KazuPalette.radiusCompact,
+                                  AudenicPalette.radiusCompact,
                                 ),
                               )
                             : null,
@@ -956,7 +956,7 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen> {
 
 List<Widget> buildAlbumReleaseSection(
   BuildContext context,
-  KazuPalette p, {
+  AudenicPalette p, {
   required String title,
   required List<AlbumGroup> items,
   required String Function(AlbumGroup) subtitleBuilder,
@@ -993,7 +993,7 @@ List<Widget> buildAlbumReleaseSection(
                   builder: (_) => AlbumDetailScreen(album: album),
                 ),
               ),
-              borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+              borderRadius: BorderRadius.circular(AudenicPalette.radiusControl),
               child: SizedBox(
                 width: 136,
                 child: Column(
@@ -1002,7 +1002,7 @@ List<Widget> buildAlbumReleaseSection(
                     ArtworkBox(
                       artworkPath: album.artworkPath,
                       size: 136,
-                      radius: KazuPalette.radiusControl,
+                      radius: AudenicPalette.radiusControl,
                       iconSize: 32,
                     ),
                     const SizedBox(height: 8),

@@ -42,14 +42,14 @@ class TrackTile extends StatelessWidget {
     final tile = InkWell(
       onTap: onTap,
       onLongPress: onLongPress,
-      borderRadius: BorderRadius.circular(KazuPalette.radiusCompact),
+      borderRadius: BorderRadius.circular(AudenicPalette.radiusCompact),
       child: Container(
         constraints: const BoxConstraints(minHeight: 58),
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 7),
         decoration: highlighted && !borderless
             ? BoxDecoration(
                 color: p.subtle.withValues(alpha: isSelected ? 0.85 : 0.65),
-                borderRadius: BorderRadius.circular(KazuPalette.radiusCompact),
+                borderRadius: BorderRadius.circular(AudenicPalette.radiusCompact),
               )
             : null,
         child: Row(
@@ -79,7 +79,7 @@ class TrackTile extends StatelessWidget {
             ArtworkBox(
               artworkPath: track.artworkPath,
               size: 46,
-              radius: KazuPalette.radiusCompact,
+              radius: AudenicPalette.radiusCompact,
               iconSize: 18,
             ),
             const SizedBox(width: 12),

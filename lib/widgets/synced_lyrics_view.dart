@@ -472,7 +472,7 @@ class _SyncedLyricsViewState extends State<SyncedLyricsView>
     );
   }
 
-  Widget _buildSkeleton(KazuPalette p) {
+  Widget _buildSkeleton(AudenicPalette p) {
     const lineFractions = <double?>[
       0.74,
       0.56,
@@ -531,7 +531,7 @@ class _SyncedLyricsViewState extends State<SyncedLyricsView>
 
   Widget _buildLyricsBody(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     LyricsDocument doc,
   ) {
     final toolbarIconColor = widget.toolbarIconColor ?? p.iconIdle;
@@ -730,7 +730,7 @@ class _SyncedLyricsViewState extends State<SyncedLyricsView>
   }
 
   Widget _buildInstrumentalRow(
-    KazuPalette p, {
+    AudenicPalette p, {
     required GlobalKey key,
     required bool visible,
     required Duration nextLineStart,
@@ -761,7 +761,7 @@ class _SyncedLyricsViewState extends State<SyncedLyricsView>
     );
   }
 
-  Widget _buildInstrumentalDots(KazuPalette p, Duration nextLineStart) {
+  Widget _buildInstrumentalDots(AudenicPalette p, Duration nextLineStart) {
     return Semantics(
       key: const ValueKey('instrumental-dots'),
       label: 'Instrumental section',
@@ -802,7 +802,7 @@ class _SyncedLyricsViewState extends State<SyncedLyricsView>
   }
 
   Widget _buildLine(
-    KazuPalette p,
+    AudenicPalette p,
     LyricsDocument doc,
     int index, {
     required bool isActive,
@@ -948,7 +948,7 @@ class _SyncedLyricsViewState extends State<SyncedLyricsView>
               widget.onSeek(line.start);
             }
           : null,
-      borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+      borderRadius: BorderRadius.circular(AudenicPalette.radiusControl),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
         child: LayoutBuilder(
@@ -1016,7 +1016,7 @@ class _PersistentBgVocalRow extends StatelessWidget {
   final bool isActive;
   final bool isPast;
   final ValueListenable<Duration> clock;
-  final KazuPalette palette;
+  final AudenicPalette palette;
 
   Widget _buildContainer(bool visible, Widget child) {
     final bgAlign = centered
@@ -1137,7 +1137,7 @@ class _ActiveWordSyncedLine extends StatelessWidget {
   final bool centered, forceLeft;
   final LyricLine line;
   final ValueListenable<Duration> clock;
-  final KazuPalette palette;
+  final AudenicPalette palette;
   final bool includeBgVocals;
 
   Widget _buildWordWrap(

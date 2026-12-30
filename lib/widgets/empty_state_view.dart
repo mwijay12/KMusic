@@ -41,7 +41,7 @@ class EmptyStateView extends StatelessWidget {
               ? null
               : BoxDecoration(
                   color: p.surface,
-                  borderRadius: BorderRadius.circular(KazuPalette.radiusCard),
+                  borderRadius: BorderRadius.circular(AudenicPalette.radiusCard),
                   border: Border.all(color: p.border, width: 1),
                 ),
           child: Column(

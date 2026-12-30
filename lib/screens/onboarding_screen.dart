@@ -470,7 +470,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   Widget _buildStepBody(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
   ) {
     switch (_step) {
@@ -483,7 +483,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     }
   }
 
-  Widget _buildWelcomeStep(KazuPalette p) {
+  Widget _buildWelcomeStep(AudenicPalette p) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -573,7 +573,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     );
   }
 
-  Widget _buildPermissionsStep(KazuPalette p) {
+  Widget _buildPermissionsStep(AudenicPalette p) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -650,7 +650,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     );
   }
 
-  Widget _buildLibrarySetupStep(KazuPalette p, MusicController controller) {
+  Widget _buildLibrarySetupStep(AudenicPalette p, MusicController controller) {
     final trackCount = controller.allTracks.length;
     final folderCount = controller.watchedFolders.length;
     final busy = _busyAction || controller.isScanning;

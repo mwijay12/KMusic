@@ -1,4 +1,4 @@
 -keep class com.ryanheise.audioservice.** { *; }
--keep class com.kazu.music.kazu_music.** { *; }
--keep class com.ryanheise.just_audio.KMusicRenderer { *; }
--keep class com.ryanheise.just_audio.KMusicRenderer$** { *; }
+-keep class com.audenic.player.** { *; }
+-keep class com.ryanheise.just_audio.AudenicRenderer { *; }
+-keep class com.ryanheise.just_audio.AudenicRenderer$** { *; }

@@ -129,7 +129,7 @@ class _ReplayScreenState extends State<ReplayScreen> {
     );
   }
 
-  Widget _buildRewind(MusicController controller, KazuPalette p) {
+  Widget _buildRewind(MusicController controller, AudenicPalette p) {
     final stats = controller.replayStatsFor(_period, date: _selectedDate);
 
     return Scaffold(
@@ -252,7 +252,7 @@ class _ReplayScreenState extends State<ReplayScreen> {
 
   Widget _buildDashboard(
     BuildContext context,
-    KazuPalette p,
+    AudenicPalette p,
     MusicController controller,
     ReplayStats stats,
   ) {
@@ -322,7 +322,7 @@ class _ReplayScreenState extends State<ReplayScreen> {
               ArtworkBox(
                 artworkPath: topTrackArt,
                 size: 62,
-                radius: KazuPalette.radiusCompact,
+                radius: AudenicPalette.radiusCompact,
                 iconSize: 22,
               ),
           ],
@@ -641,7 +641,7 @@ class _RankedRow extends StatelessWidget {
               ArtworkBox(
                 artworkPath: artworkPath,
                 size: 44,
-                radius: KazuPalette.radiusCompact,
+                radius: AudenicPalette.radiusCompact,
                 iconSize: 18,
               ),
             const SizedBox(width: 12),

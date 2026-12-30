@@ -3,9 +3,12 @@ import 'package:provider/provider.dart';
 
 import '../models/audio_track.dart';
 import '../state/music_controller.dart';
+import '../state/radio_controller.dart';
 import '../theme/app_tokens.dart';
-import '../widgets/music_icon.dart';
 import '../widgets/mini_player.dart';
+import '../widgets/music_icon.dart';
+import '../widgets/radio_player.dart';
+import 'explore_screen.dart';
 import 'home_screen.dart';
 import 'library_screen.dart';
 import 'now_playing_screen.dart';
@@ -63,13 +66,13 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop || _selectedIndex == 0) return;
         final handled = switch (_selectedIndex) {
-          1 => _searchKey.currentState?.handleBack() ?? false,
-          2 => _libraryKey.currentState?.handleBack() ?? false,
+          2 => _searchKey.currentState?.handleBack() ?? false,
+          3 => _libraryKey.currentState?.handleBack() ?? false,
           _ => false,
         };
         if (!handled) setState(() => _selectedIndex = 0);
       },
-      child: _SearchKeyboardMotion(enabled: _selectedIndex == 1, child: child),
+      child: _SearchKeyboardMotion(enabled: _selectedIndex == 2, child: child),
     );
   }
 
@@ -82,6 +85,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     final extendRail = size.width >= 1000;
     final screens = [
       const HomeScreen(),
+      ExploreScreen(active: _selectedIndex == 1),
       SearchScreen(key: _searchKey),
       LibraryScreen(key: _libraryKey),
       const SettingsScreen(),
@@ -99,50 +103,61 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             ),
           ),
         ),
-        Selector<
-          MusicController,
-          ({
-            AudioTrack? track,
-            bool isPlaying,
-            bool isLoading,
-            bool isFavorite,
-            Color? albumTint,
-          })
-        >(
-          selector: (_, controller) {
-            final track = controller.currentTrack;
-            return (
-              track: track,
-              isPlaying: controller.isPlaying,
-              isLoading: controller.isPlaybackLoading,
-              isFavorite: track != null && controller.isFavorite(track.id),
-              albumTint: controller.miniPlayerAlbumTint,
-            );
+        Selector<RadioController, bool>(
+          selector: (_, radio) => radio.currentStation != null,
+          builder: (context, radioActive, child) {
+            if (radioActive) {
+              return RadioMiniPlayer(
+                onOpen: () => RadioNowPlayingSheet.open(context),
+              );
+            }
+            return child!;
           },
-          builder: (context, state, _) {
-            final currentTrack = state.track;
-            if (currentTrack == null) return const SizedBox.shrink();
-            final controller = context.read<MusicController>();
-            return RepaintBoundary(
-              child: MiniPlayer(
-                track: currentTrack,
-                isPlaying: state.isPlaying,
-                isLoading: state.isLoading,
-                albumTint: state.albumTint,
-                positionListenable: controller.positionNotifier,
-                durationListenable: controller.durationNotifier,
-                isFavorite: state.isFavorite,
-                onToggleFavorite: () =>
-                    controller.toggleFavorite(currentTrack.id),
-                onOpenStart: controller.prepareNowPlayingOpen,
-                onTap: () {
-                  Navigator.push(context, NowPlayingScreen.route());
-                },
-                onPlayPause: controller.togglePlayPause,
-                onNext: controller.skipNext,
-              ),
-            );
-          },
+          child: Selector<
+            MusicController,
+            ({
+              AudioTrack? track,
+              bool isPlaying,
+              bool isLoading,
+              bool isFavorite,
+              Color? albumTint,
+            })
+          >(
+            selector: (_, controller) {
+              final track = controller.currentTrack;
+              return (
+                track: track,
+                isPlaying: controller.isPlaying,
+                isLoading: controller.isPlaybackLoading,
+                isFavorite: track != null && controller.isFavorite(track.id),
+                albumTint: controller.miniPlayerAlbumTint,
+              );
+            },
+            builder: (context, state, _) {
+              final currentTrack = state.track;
+              if (currentTrack == null) return const SizedBox.shrink();
+              final controller = context.read<MusicController>();
+              return RepaintBoundary(
+                child: MiniPlayer(
+                  track: currentTrack,
+                  isPlaying: state.isPlaying,
+                  isLoading: state.isLoading,
+                  albumTint: state.albumTint,
+                  positionListenable: controller.positionNotifier,
+                  durationListenable: controller.durationNotifier,
+                  isFavorite: state.isFavorite,
+                  onToggleFavorite: () =>
+                      controller.toggleFavorite(currentTrack.id),
+                  onOpenStart: controller.prepareNowPlayingOpen,
+                  onTap: () {
+                    Navigator.push(context, NowPlayingScreen.route());
+                  },
+                  onPlayPause: controller.togglePlayPause,
+                  onNext: controller.skipNext,
+                ),
+              );
+            },
+          ),
         ),
       ],
     );
@@ -199,6 +214,11 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                           selected: true,
                         ),
                         label: Text('Home'),
+                      ),
+                      NavigationRailDestination(
+                        icon: Icon(Icons.public_outlined),
+                        selectedIcon: Icon(Icons.public_rounded),
+                        label: Text('Explore'),
                       ),
                       NavigationRailDestination(
                         icon: MusicIcon(MusicSymbol.search),
@@ -259,14 +279,21 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                     onTap: () => setState(() => _selectedIndex = 0),
                   ),
                   _NavItem(
+                    icon: const Icon(Icons.public_outlined),
+                    activeIcon: const Icon(Icons.public_rounded),
+                    label: 'Explore',
+                    active: _selectedIndex == 1,
+                    onTap: () => setState(() => _selectedIndex = 1),
+                  ),
+                  _NavItem(
                     icon: const MusicIcon(MusicSymbol.search),
                     activeIcon: const MusicIcon(
                       MusicSymbol.search,
                       selected: true,
                     ),
                     label: 'Search',
-                    active: _selectedIndex == 1,
-                    onTap: () => setState(() => _selectedIndex = 1),
+                    active: _selectedIndex == 2,
+                    onTap: () => setState(() => _selectedIndex = 2),
                   ),
                   _NavItem(
                     icon: const MusicIcon(MusicSymbol.library),
@@ -276,15 +303,15 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                     ),
                     label: 'Library',
                     splashFactory: NoSplash.splashFactory,
-                    active: _selectedIndex == 2,
-                    onTap: () => setState(() => _selectedIndex = 2),
+                    active: _selectedIndex == 3,
+                    onTap: () => setState(() => _selectedIndex = 3),
                   ),
                   _NavItem(
                     icon: const Icon(Icons.settings_outlined),
                     activeIcon: const Icon(Icons.settings_rounded),
                     label: 'Settings',
-                    active: _selectedIndex == 3,
-                    onTap: () => setState(() => _selectedIndex = 3),
+                    active: _selectedIndex == 4,
+                    onTap: () => setState(() => _selectedIndex = 4),
                   ),
                 ],
               ),

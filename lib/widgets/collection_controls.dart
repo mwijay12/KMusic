@@ -57,7 +57,7 @@ class CollectionControlsBar extends StatelessWidget {
         children: [
           InkWell(
             onTap: () => _openSortSheet(context),
-            borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+            borderRadius: BorderRadius.circular(AudenicPalette.radiusControl),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
               child: Row(
@@ -130,7 +130,7 @@ class CollectionGridTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       onLongPress: onLongPress,
-      borderRadius: BorderRadius.circular(KazuPalette.radiusControl),
+      borderRadius: BorderRadius.circular(AudenicPalette.radiusControl),
       child: Column(
         crossAxisAlignment: align,
         children: [
@@ -141,7 +141,7 @@ class CollectionGridTile extends StatelessWidget {
                 final size = constraints.maxWidth;
                 final radius = isCircular
                     ? size / 2
-                    : KazuPalette.radiusControl;
+                    : AudenicPalette.radiusControl;
                 if (customArtworkBuilder != null) {
                   return customArtworkBuilder!(size, radius);
                 }
@@ -159,7 +159,7 @@ class CollectionGridTile extends StatelessWidget {
                     shape: isCircular ? BoxShape.circle : BoxShape.rectangle,
                     borderRadius: isCircular
                         ? null
-                        : BorderRadius.circular(KazuPalette.radiusControl),
+                        : BorderRadius.circular(AudenicPalette.radiusControl),
                   ),
                   child: Center(
                     child: Icon(fallbackIcon, size: 28, color: p.iconIdle),

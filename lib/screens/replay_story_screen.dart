@@ -753,7 +753,7 @@ class _TopTrackSlide extends StatelessWidget {
             offsetY: 16,
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(KazuPalette.radiusCard),
+                borderRadius: BorderRadius.circular(AudenicPalette.radiusCard),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.55),
@@ -765,7 +765,7 @@ class _TopTrackSlide extends StatelessWidget {
               child: ArtworkBox(
                 artworkPath: track.artworkPath,
                 size: 236,
-                radius: KazuPalette.radiusCard,
+                radius: AudenicPalette.radiusCard,
                 iconSize: 58,
               ),
             ),
@@ -888,7 +888,7 @@ class _TopAlbumSlide extends StatelessWidget {
             offsetY: 16,
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(KazuPalette.radiusCard),
+                borderRadius: BorderRadius.circular(AudenicPalette.radiusCard),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.55),
@@ -900,7 +900,7 @@ class _TopAlbumSlide extends StatelessWidget {
               child: ArtworkBox(
                 artworkPath: album.artworkPath,
                 size: 236,
-                radius: KazuPalette.radiusCard,
+                radius: AudenicPalette.radiusCard,
                 iconSize: 58,
               ),
             ),
@@ -1015,7 +1015,7 @@ class _TopTracksListSlide extends StatelessWidget {
                         ArtworkBox(
                           artworkPath: t.artworkPath,
                           size: 46,
-                          radius: KazuPalette.radiusControl,
+                          radius: AudenicPalette.radiusControl,
                           iconSize: 18,
                         ),
                         const SizedBox(width: 12),
@@ -1141,7 +1141,7 @@ class _TopAlbumsListSlide extends StatelessWidget {
                         ArtworkBox(
                           artworkPath: a.artworkPath,
                           size: 46,
-                          radius: KazuPalette.radiusControl,
+                          radius: AudenicPalette.radiusControl,
                           iconSize: 18,
                         ),
                         const SizedBox(width: 12),

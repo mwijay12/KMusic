@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:kazu_music/models/audio_track.dart';
-import 'package:kazu_music/services/lyrics_service.dart';
-import 'package:kazu_music/services/storage_service.dart';
+import 'package:audenic/models/audio_track.dart';
+import 'package:audenic/services/lyrics_service.dart';
+import 'package:audenic/services/storage_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -300,7 +300,7 @@ void main() {
         () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
-      final dir = await Directory.systemTemp.createTemp('kazu_lyrics_test_');
+      final dir = await Directory.systemTemp.createTemp('audenic_lyrics_test_');
       addTearDown(() async {
         if (await dir.exists()) await dir.delete(recursive: true);
       });
@@ -358,7 +358,7 @@ void main() {
       () async {
         SharedPreferences.setMockInitialValues({});
         final prefs = await SharedPreferences.getInstance();
-        final dir = await Directory.systemTemp.createTemp('kazu_lyrics_cache_');
+        final dir = await Directory.systemTemp.createTemp('audenic_lyrics_cache_');
         addTearDown(() async {
           if (await dir.exists()) await dir.delete(recursive: true);
         });
@@ -444,7 +444,7 @@ void main() {
       () async {
         SharedPreferences.setMockInitialValues({});
         final prefs = await SharedPreferences.getInstance();
-        final dir = await Directory.systemTemp.createTemp('kazu_lyrics_refresh_');
+        final dir = await Directory.systemTemp.createTemp('audenic_lyrics_refresh_');
         addTearDown(() async {
           if (await dir.exists()) await dir.delete(recursive: true);
         });

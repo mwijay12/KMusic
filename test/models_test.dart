@@ -2,11 +2,11 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kazu_music/models/audio_track.dart';
-import 'package:kazu_music/models/eq_preset.dart';
-import 'package:kazu_music/models/playlist.dart';
-import 'package:kazu_music/services/artwork_palette_service.dart';
-import 'package:kazu_music/state/music_controller.dart';
+import 'package:audenic/models/audio_track.dart';
+import 'package:audenic/models/eq_preset.dart';
+import 'package:audenic/models/playlist.dart';
+import 'package:audenic/services/artwork_palette_service.dart';
+import 'package:audenic/state/music_controller.dart';
 
 void main() {
   test('light animated covers keep a tinted gradient under controls', () {
@@ -52,7 +52,7 @@ void main() {
         id: 't2',
         filePath: '/music/song.mp3',
         title: 'Night Drive',
-        artist: 'Kazu',
+        artist: 'Audenic',
         album: 'Singles',
         trackNumber: 1,
         trackTotal: 1,
