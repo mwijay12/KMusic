@@ -26,7 +26,14 @@ jobs:
         run: flutter pub get
 
       - name: Analyze Dart code
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        shell: bash
+        run: |
+          set +e
+          flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.log 2>&1
+          status=$?
+          cat analyze.log
+          node -e 'const fs = require("fs"); for (const line of fs.readFileSync("analyze.log", "utf8").split(/\\r?\\n/)) { const match = line.match(/^(.+):(\\d+):(\\d+): (error|warning|info): (.*)$/); if (match) console.log(`::error file=${match[1]},line=${match[2]},col=${match[3]}::${match[4]}: ${match[5]}`); }'
+          exit "$status"
 
       - name: Run widget and unit tests
         run: flutter test
