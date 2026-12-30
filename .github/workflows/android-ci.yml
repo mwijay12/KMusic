@@ -32,7 +32,7 @@ jobs:
           flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.log 2>&1
           status=$?
           cat analyze.log
-          node -e 'const fs = require("fs"); for (const raw of fs.readFileSync("analyze.log", "utf8").split(/[\\r\\n]+/)) { const line = raw.replace(/\\x1b\\[[0-9;?]*[A-Za-z]/g, ""); if (line.trim()) console.log(`::error::analyze: ${line.replace(/%/g, "%25")}`); }'
+          node -e 'const fs = require("fs"); const log = fs.readFileSync("analyze.log"); console.log(`::error::ANALYZE_BASE64:${log.toString("base64")}`);'
           exit "$status"
 
       - name: Run widget and unit tests
