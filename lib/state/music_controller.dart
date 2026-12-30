@@ -82,7 +82,7 @@ class MusicController extends ChangeNotifier {
                : Duration.zero) {
     _shortsController =
         shortsController ??
-        ShortsController(storage: _storage, scanner: _scanner);
+        ShortsController(storage: _storage);
     _storage.activePathsProvider = () => {
       ...AnimatedCanvasCache.protectedPaths,
       ?_tallCanvasPath,

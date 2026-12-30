@@ -6,6 +6,7 @@ import 'package:android_file_picker/android_file_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:video_player/video_player.dart';
 
@@ -57,7 +58,7 @@ class VideoShortScanner {
   Future<bool> hasVideoPermission() async {
     if (!Platform.isAndroid) return true;
     for (final permission in [
-      Permission.video,
+      Permission.videos,
       Permission.storage,
       Permission.manageExternalStorage,
     ]) {
@@ -70,7 +71,7 @@ class VideoShortScanner {
     if (!Platform.isAndroid) return true;
     if (await hasVideoPermission()) return true;
 
-    await Permission.video.request();
+    await Permission.videos.request();
     if (await hasVideoPermission()) return true;
     await Permission.storage.request();
     if (await hasVideoPermission()) return true;

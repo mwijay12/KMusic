@@ -32,7 +32,7 @@ jobs:
           flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.log 2>&1
           status=$?
           cat analyze.log
-          node -e 'const fs = require("fs"); const log = fs.readFileSync("analyze.log"); const chunks = []; for (let i = 0; i < log.length; i += 2400) chunks.push(log.subarray(i, i + 2400).toString("base64")); chunks.forEach((chunk, index) => console.log(`::error::ANALYZE_CHUNK:${index}:${chunks.length}:${chunk}`));'
+          node -e 'const fs = require("fs"); const text = fs.readFileSync("analyze.log", "utf8"); const lines = text.split(/[\\r\\n]+/).filter((line) => line.includes("error •") || line.includes("warning •") || line.includes("error:")); const selected = Buffer.from(lines.length ? lines.join("\\n") : text.slice(-6000)); const chunks = []; for (let i = 0; i < selected.length; i += 2400) chunks.push(selected.subarray(i, i + 2400).toString("base64")); chunks.forEach((chunk, index) => console.log(`::error::ANALYZE_CHUNK:${index}:${chunks.length}:${chunk}`));'
           exit "$status"
 
       - name: Run widget and unit tests
