@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../models/radio_station.dart';
 import '../state/radio_controller.dart';
 import '../theme/app_tokens.dart';
 import 'clean_toast.dart';
