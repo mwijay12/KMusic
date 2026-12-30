@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../app_brand.dart';
+import '../services/app_links.dart';
 import '../services/audio_handler.dart';
 import '../services/storage_service.dart';
 import '../state/music_controller.dart';
@@ -15,6 +16,7 @@ import '../widgets/clean_bottom_sheet.dart';
 import '../widgets/clean_toast.dart';
 import '../widgets/equalizer_sheet.dart';
 import '../widgets/loading_status.dart';
+import '../widgets/liquid_glass.dart';
 import '../widgets/mini_player.dart';
 import '../widgets/sleep_timer_sheet.dart';
 import 'listening_history_screen.dart';
@@ -148,22 +150,45 @@ class SettingsScreen extends StatelessWidget {
         const _SectionHeader(label: 'About'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppWordmark(
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: p.textPrimary,
+          child: LiquidGlassContainer(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppWordmark(
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: p.textPrimary,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Version 1.3.0 · Local lossless and compressed audio player',
-                style: TextStyle(fontSize: 12, color: p.textMuted),
-              ),
-            ],
+                const SizedBox(height: 5),
+                Text(
+                  'Local music, live radio, Shorts & synced lyrics',
+                  style: TextStyle(fontSize: 12, color: p.textMuted),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Made by $creatorName',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: p.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                _AboutLink(
+                  icon: Icons.call_outlined,
+                  label: creatorPhone,
+                  onTap: () => AppLinks.open('tel:$creatorPhone'),
+                ),
+                _AboutLink(
+                  icon: Icons.language_outlined,
+                  label: creatorWebsite,
+                  onTap: () => AppLinks.open(creatorWebsite),
+                ),
+              ],
+            ),
           ),
         ),
       ],
@@ -1165,6 +1190,47 @@ class _CategoryPage extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _AboutLink extends StatelessWidget {
+  const _AboutLink({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AudenicPalette.radiusCompact),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 7),
+        child: Row(
+          children: [
+            Icon(icon, size: 17, color: p.brandAccent),
+            const SizedBox(width: 9),
+            Expanded(
+              child: SelectableText(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: p.textBody,
+                  decoration: TextDecoration.underline,
+                  decorationColor: p.textMuted,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

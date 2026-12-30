@@ -216,7 +216,7 @@ class _EmblemReveal extends StatelessWidget {
   }
 }
 
-/// "AUDENIC" letters staggering up into place.
+/// "AUDENIC MUSIC" lettering staggering into place.
 class _WordmarkReveal extends StatelessWidget {
   const _WordmarkReveal({required this.entrance});
 
@@ -227,34 +227,59 @@ class _WordmarkReveal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return Row(
+    return Column(
       mainAxisSize: MainAxisSize.min,
-      children: List.generate(_letters.length, (i) {
-        final animation = CurvedAnimation(
-          parent: entrance,
-          curve: Interval(
-            0.22 + i * 0.045,
-            0.42 + i * 0.045,
-            curve: Curves.easeOutCubic,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: List.generate(_letters.length, (i) {
+            final animation = CurvedAnimation(
+              parent: entrance,
+              curve: Interval(
+                0.22 + i * 0.045,
+                0.42 + i * 0.045,
+                curve: Curves.easeOutCubic,
+              ),
+            );
+            return FadeTransition(
+              opacity: animation,
+              child: SlideTransition(
+                position: Tween(
+                  begin: const Offset(0, 0.55),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: Text(
+                  _letters[i],
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 5,
+                    color: p.textPrimary,
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+        FadeTransition(
+          opacity: CurvedAnimation(
+            parent: entrance,
+            curve: const Interval(0.58, 0.82, curve: Curves.easeOutCubic),
           ),
-        );
-        return FadeTransition(
-          opacity: animation,
-          child: SlideTransition(
-            position: Tween(begin: const Offset(0, 0.55), end: Offset.zero)
-                .animate(animation),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 5, left: 5),
             child: Text(
-              _letters[i],
+              'MUSIC',
               style: TextStyle(
-                fontSize: 30,
+                fontSize: 11,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 5,
-                color: p.textPrimary,
+                letterSpacing: 8,
+                color: p.brandAccent,
               ),
             ),
           ),
-        );
-      }),
+        ),
+      ],
     );
   }
 }

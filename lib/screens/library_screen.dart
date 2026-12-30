@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../app_brand.dart';
 import '../models/audio_track.dart';
 import '../state/music_controller.dart';
 import '../theme/app_tokens.dart';
@@ -15,6 +18,7 @@ import '../widgets/multi_select_bar.dart';
 import '../widgets/loading_status.dart';
 import '../widgets/playback_buttons.dart';
 import '../widgets/skeleton_list.dart';
+import '../widgets/shorts_feed.dart';
 import '../widgets/swipe_to_queue_tile.dart';
 import '../widgets/track_actions_sheet.dart';
 import '../widgets/track_tile.dart';
@@ -25,6 +29,7 @@ import 'playlist_detail_screen.dart';
 
 enum _LibraryTab {
   songs('Songs'),
+  shorts('Shorts'),
   playlists('Playlists'),
   albums('Albums'),
   artists('Artists'),
@@ -35,7 +40,9 @@ enum _LibraryTab {
 }
 
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key});
+  const LibraryScreen({super.key, this.active = true});
+
+  final bool active;
 
   @override
   LibraryScreenState createState() => LibraryScreenState();
@@ -98,6 +105,33 @@ class LibraryScreenState extends State<LibraryScreen> {
       showCleanToast(context, 'Could not import selected files');
     } else if (added > 0) {
       showCleanToast(context, 'Imported $added audio tracks');
+    }
+  }
+
+  Future<void> _handleScanVideos(MusicController controller) async {
+    final added = await controller.shorts.scanDeviceVideos();
+    if (!mounted) return;
+    if (added < 0) {
+      showCleanToast(context, 'Video permission or folder scan failed');
+    } else {
+      showCleanToast(
+        context,
+        added == 0
+            ? 'No new vertical videos found'
+            : 'Added $added vertical videos',
+      );
+    }
+  }
+
+  Future<void> _handleImportVideos(MusicController controller) async {
+    final added = await controller.shorts.importVideos();
+    if (!mounted) return;
+    if (added < 0) {
+      showCleanToast(context, 'Could not import selected videos');
+    } else if (added > 0) {
+      showCleanToast(context, 'Imported $added vertical videos');
+    } else {
+      showCleanToast(context, 'No vertical videos selected');
     }
   }
 
@@ -340,7 +374,22 @@ class LibraryScreenState extends State<LibraryScreen> {
                           ),
                         ),
                         const SizedBox(height: 2),
-                        if (controller.isImporting)
+                        if (_tab == _LibraryTab.shorts &&
+                            controller.shorts.isImporting)
+                          const LoadingStatus(label: 'Importing videos…')
+                        else if (_tab == _LibraryTab.shorts &&
+                            controller.shorts.isScanning)
+                          const LoadingStatus(label: 'Scanning videos…')
+                        else if (_tab == _LibraryTab.shorts)
+                          Text(
+                            '${controller.shorts.videos.length} vertical videos',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: p.textMuted,
+                            ),
+                          )
+                        else if (controller.isImporting)
                           const LoadingStatus(label: 'Importing audio files…')
                         else if (controller.isScanning)
                           const LoadingStatus(
@@ -358,11 +407,29 @@ class LibraryScreenState extends State<LibraryScreen> {
                       ],
                     ),
                   ),
-                  IconButton(
-                    onPressed: () => _createPlaylist(controller),
-                    icon: Icon(Icons.playlist_add_rounded, color: p.iconActive),
-                    tooltip: 'Create playlist',
-                  ),
+                  if (_tab == _LibraryTab.shorts) ...[
+                    IconButton(
+                      onPressed: () => _handleScanVideos(controller),
+                      icon: Icon(Icons.search_rounded, color: p.iconActive),
+                      tooltip: 'Scan videos',
+                    ),
+                    IconButton(
+                      onPressed: () => _handleImportVideos(controller),
+                      icon: Icon(
+                        Icons.upload_file_rounded,
+                        color: p.iconActive,
+                      ),
+                      tooltip: 'Import videos',
+                    ),
+                  ] else
+                    IconButton(
+                      onPressed: () => _createPlaylist(controller),
+                      icon: Icon(
+                        Icons.playlist_add_rounded,
+                        color: p.iconActive,
+                      ),
+                      tooltip: 'Create playlist',
+                    ),
                 ],
               ),
             ),
@@ -380,23 +447,46 @@ class LibraryScreenState extends State<LibraryScreen> {
                     selected: active,
                     button: true,
                     child: InkResponse(
-                      onTap: () => setState(() {
-                        _tab = t;
-                        if (t != _LibraryTab.songs) _selectedSongIds.clear();
-                      }),
+                      onTap: () {
+                        setState(() {
+                          _tab = t;
+                          if (t != _LibraryTab.songs) _selectedSongIds.clear();
+                        });
+                        if (t == _LibraryTab.shorts) {
+                          unawaited(controller.shorts.refreshIfNeeded());
+                        }
+                      },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             const SizedBox(height: 8),
-                            Text(
-                              t.label,
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: active ? p.textPrimary : p.textMuted,
-                              ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (t == _LibraryTab.shorts) ...[
+                                  SizedBox(
+                                    width: 17,
+                                    height: 17,
+                                    child: Image.asset(
+                                      'assets/audenic_mark.png',
+                                      fit: BoxFit.contain,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 5),
+                                ],
+                                Text(
+                                  t.label,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: active
+                                        ? p.textPrimary
+                                        : p.textMuted,
+                                  ),
+                                ),
+                              ],
                             ),
                             const SizedBox(height: 6),
                             Container(
@@ -425,6 +515,9 @@ class LibraryScreenState extends State<LibraryScreen> {
     AudenicPalette p,
     MusicController controller,
   ) {
+    if (_tab == _LibraryTab.shorts) {
+      return _buildShortsTab(context, p, controller);
+    }
     if (_tab == _LibraryTab.playlists) {
       return _buildPlaylistsTab(context, p, controller);
     }
@@ -461,9 +554,47 @@ class LibraryScreenState extends State<LibraryScreen> {
             return _buildArtistsList(context, p, controller);
           case _LibraryTab.playlists:
           case _LibraryTab.folders:
+          case _LibraryTab.shorts:
             return const SizedBox.shrink();
         }
     }
+  }
+
+  Widget _buildShortsTab(
+    BuildContext context,
+    AudenicPalette p,
+    MusicController controller,
+  ) {
+    final shorts = controller.shorts;
+    if ((shorts.isScanning || shorts.isImporting) && shorts.videos.isEmpty) {
+      return const SkeletonList();
+    }
+    if (shorts.errorMessage != null && shorts.videos.isEmpty) {
+      return ErrorStateCard(
+        borderless: true,
+        message: shorts.errorMessage!,
+        onRetry: () => _handleScanVideos(controller),
+      );
+    }
+    if (shorts.videos.isEmpty) {
+      return EmptyStateView(
+        borderless: true,
+        title: 'No vertical videos yet',
+        description:
+            'Scan Downloads, Movies, or import MP4, MOV, WebM, and MKV files. Only vertical videos appear in this Reels feed.',
+        primaryLabel: 'Import videos',
+        onPrimaryPressed: () => _handleImportVideos(controller),
+        secondaryLabel: 'Scan device',
+        onSecondaryPressed: () => _handleScanVideos(controller),
+      );
+    }
+    return ShortsFeed(
+      videos: shorts.videos,
+      active: widget.active && _tab == _LibraryTab.shorts,
+      onSoundEnabled: () {
+        unawaited(controller.pauseForShorts());
+      },
+    );
   }
 
   Widget _buildSongsList(
@@ -505,6 +636,9 @@ class LibraryScreenState extends State<LibraryScreen> {
           child: ListView.separated(
             key: const PageStorageKey<String>('library_songs_list'),
             controller: _songsScrollController,
+            cacheExtent: 420,
+            addAutomaticKeepAlives: false,
+            addRepaintBoundaries: true,
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
             itemCount: tracks.length + (_isSelectingSongs ? 0 : 1),
             separatorBuilder: (_, _) => const SizedBox(height: 8),
@@ -799,6 +933,9 @@ class LibraryScreenState extends State<LibraryScreen> {
                 )
               : ListView(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                  cacheExtent: 360,
+                  addAutomaticKeepAlives: false,
+                  addRepaintBoundaries: true,
                   children: [
                     if (showLikedSongs) ...[
                       _CollectionRowCard(
@@ -1086,6 +1223,9 @@ class LibraryScreenState extends State<LibraryScreen> {
                 )
               : ListView.separated(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                  cacheExtent: 420,
+                  addAutomaticKeepAlives: false,
+                  addRepaintBoundaries: true,
                   itemCount: albums.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 8),
                   itemBuilder: (context, index) {
@@ -1223,6 +1363,9 @@ class LibraryScreenState extends State<LibraryScreen> {
                 )
               : ListView.separated(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                  cacheExtent: 420,
+                  addAutomaticKeepAlives: false,
+                  addRepaintBoundaries: true,
                   itemCount: artists.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 8),
                   itemBuilder: (context, index) {
@@ -1314,6 +1457,9 @@ class LibraryScreenState extends State<LibraryScreen> {
 
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+      cacheExtent: 360,
+      addAutomaticKeepAlives: false,
+      addRepaintBoundaries: true,
       itemCount: folders.length + 1,
       separatorBuilder: (_, _) => const SizedBox(height: 8),
       itemBuilder: (context, index) {

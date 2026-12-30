@@ -77,6 +77,26 @@ class MainActivity : AudioServiceActivity() {
                 true
             }.getOrDefault(false)
         }
+        MethodChannel(messenger, "audenic/app_links").setMethodCallHandler { call, result ->
+            if (call.method != "open") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            val target = call.argument<String>("target").orEmpty()
+            val uri = Uri.parse(target)
+            val allowed = uri.scheme == "https" || uri.scheme == "http" ||
+                uri.scheme == "tel" || uri.scheme == "mailto"
+            if (!allowed) {
+                result.error("INVALID_LINK", "Unsupported link", null)
+                return@setMethodCallHandler
+            }
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, uri))
+                result.success(null)
+            } catch (error: Exception) {
+                result.error("LINK_FAILED", error.message, null)
+            }
+        }
         // A slow remote seek must not block local frame reads or media scans.
         MethodChannel(
             messenger,
@@ -112,6 +132,9 @@ class MainActivity : AudioServiceActivity() {
             } else if (call.method == "resolveAudioPath") {
                 val uri = call.argument<String>("uri")
                 result.success(uri?.let { resolveAudioPath(Uri.parse(it)) })
+            } else if (call.method == "probeVideo") {
+                val path = call.argument<String>("path")
+                result.success(path?.let { probeVideo(it) })
             } else if (call.method == "extractVideoFrameRgba") {
                 val path = call.argument<String>("path")
                 result.success(path?.let { extractVideoFrameRgba(it) })
@@ -178,6 +201,38 @@ class MainActivity : AudioServiceActivity() {
             }
         })
     }
+
+    /** Reads dimensions and duration without decoding a frame or loading the video in Flutter. */
+    private fun probeVideo(path: String): Map<String, Any>? = runCatching {
+        val file = File(path)
+        if (!file.isFile) return null
+        val retriever = MediaMetadataRetriever()
+        try {
+            retriever.setDataSource(file.absolutePath)
+            var width = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)
+                ?.toIntOrNull() ?: return null
+            var height = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
+                ?.toIntOrNull() ?: return null
+            if (width <= 0 || height <= 0) return null
+            val rotation = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)
+                ?.toIntOrNull() ?: 0
+            // Phone cameras often store landscape pixels plus a 90/270 rotation.
+            if (rotation == 90 || rotation == 270) {
+                val previousWidth = width
+                width = height
+                height = previousWidth
+            }
+            val durationMs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                ?.toLongOrNull() ?: 0L
+            mapOf(
+                "width" to width,
+                "height" to height,
+                "durationMs" to durationMs,
+            )
+        } finally {
+            runCatching { retriever.release() }
+        }
+    }.getOrNull()
 
     private fun extractVideoFrameRgba(path: String, streaming: Boolean = false): Map<String, Any>? = runCatching {
         var file = File(path)

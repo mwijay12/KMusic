@@ -1689,7 +1689,7 @@ void main() {
         ),
       );
 
-      expect(find.bySemanticsLabel('Audenic'), findsOneWidget);
+      expect(find.bySemanticsLabel('Audenic Music'), findsOneWidget);
 
       Future<void> systemBack() async {
         await tester.binding.handlePopRoute();

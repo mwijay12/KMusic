@@ -15,6 +15,7 @@ import '../models/audio_track.dart';
 import '../models/listening_history.dart';
 import '../models/playlist.dart';
 import '../models/release_type.dart';
+import '../models/video_short.dart';
 import '../theme/app_tokens.dart';
 
 Future<void> _saveTracksSnapshot(String path, List<AudioTrack> tracks) =>
@@ -43,6 +44,17 @@ Future<void> _saveCatalogSnapshot(String path, Map<String, dynamic> data) =>
       await staging.writeAsString(jsonEncode(data));
       await staging.rename(path);
     });
+
+Future<void> _saveShortsSnapshot(String path, List<VideoShort> videos) {
+  final encoded = jsonEncode(
+    videos.map((video) => video.toJson()).toList(),
+  );
+  return Isolate.run(() async {
+    final staging = File('$path.tmp');
+    await staging.writeAsString(encoded, flush: true);
+    await staging.rename(path);
+  });
+}
 
 enum RecentSearchType { track, album, artist, query }
 
@@ -819,6 +831,7 @@ class StorageService {
   }
 
   File get _tracksFile => File(p.join(_appDocDir.path, 'audenic_tracks.json'));
+  File get _shortsFile => File(p.join(_appDocDir.path, 'audenic_shorts.json'));
   File get _playlistsFile =>
       File(p.join(_appDocDir.path, 'audenic_playlists.json'));
   File get _catalogScanFile =>
@@ -886,6 +899,31 @@ class StorageService {
       onError: (Object _, StackTrace _) {},
     );
     return save;
+  }
+
+  Future<List<VideoShort>> loadShorts() async {
+    try {
+      if (!await _shortsFile.exists()) return [];
+      final raw = await _shortsFile.readAsString();
+      if (raw.trim().isEmpty) return [];
+      final decoded = jsonDecode(raw) as List<dynamic>;
+      return decoded
+          .whereType<Map>()
+          .map(
+            (entry) => VideoShort.fromJson(
+              Map<String, dynamic>.from(entry),
+            ),
+          )
+          .where((video) => video.isVertical)
+          .toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> saveShorts(List<VideoShort> videos) {
+    final snapshot = List<VideoShort>.of(videos);
+    return _saveShortsSnapshot(_shortsFile.path, snapshot);
   }
 
   Future<List<Playlist>> loadPlaylists() async {

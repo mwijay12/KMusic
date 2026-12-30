@@ -5,6 +5,7 @@ import '../models/audio_track.dart';
 import '../state/music_controller.dart';
 import '../state/radio_controller.dart';
 import '../theme/app_tokens.dart';
+import '../widgets/liquid_glass.dart';
 import '../widgets/mini_player.dart';
 import '../widgets/music_icon.dart';
 import '../widgets/radio_player.dart';
@@ -87,7 +88,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       const HomeScreen(),
       ExploreScreen(active: _selectedIndex == 1),
       SearchScreen(key: _searchKey),
-      LibraryScreen(key: _libraryKey),
+      LibraryScreen(key: _libraryKey, active: _selectedIndex == 3),
       const SettingsScreen(),
     ];
 
@@ -256,11 +257,11 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       Scaffold(
         backgroundColor: p.canvas,
         body: SafeArea(bottom: false, child: mainColumn),
-        bottomNavigationBar: Container(
-          decoration: BoxDecoration(
-            color: p.canvas,
-            border: Border(top: BorderSide(color: p.border, width: 1)),
-          ),
+        bottomNavigationBar: LiquidGlassContainer(
+          borderRadius: 0,
+          blur: 12,
+          tint: p.canvas.withValues(alpha: 0.88),
+          border: p.border,
           child: SafeArea(
             top: false,
             maintainBottomViewPadding: true,

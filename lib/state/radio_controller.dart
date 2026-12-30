@@ -27,6 +27,7 @@ class RadioController extends ChangeNotifier {
         _player = player ?? AudioPlayer() {
     _bindPlayer();
     musicController.onLocalPlaybackStarted = stop;
+    musicController.onShortsPlaybackStarted = stop;
   }
 
   static const _keyFavorites = 'audenic_radio_favorites';
@@ -516,6 +517,7 @@ class RadioController extends ChangeNotifier {
     _loadToken++;
     _playbackToken++;
     _music.onLocalPlaybackStarted = null;
+    _music.onShortsPlaybackStarted = null;
     _playingSub?.cancel();
     _stateSub?.cancel();
     unawaited(_player.dispose());

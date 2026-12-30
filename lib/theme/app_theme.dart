@@ -30,7 +30,7 @@ class AudenicSystemBars extends StatelessWidget {
   }
 }
 
-/// Audenic's Material 3 theme: obsidian surfaces, warm ivory typography,
+/// Audenic Music's Material 3 theme: obsidian surfaces, warm ivory typography,
 /// champagne-gold accents, and softened premium geometry.
 ThemeData buildAudenicTheme(AudenicPalette p) {
   final brightness = p.isDark ? Brightness.dark : Brightness.light;

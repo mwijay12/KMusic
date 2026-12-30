@@ -31,6 +31,9 @@ jobs:
       - name: Run widget and unit tests
         run: flutter test
 
+      - name: Test Genius lyrics proxy
+        run: npm test --prefix server
+
       - name: Build debug APK
         run: flutter build apk --debug
 

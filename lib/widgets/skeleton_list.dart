@@ -88,7 +88,7 @@ class _ShimmerSweepState extends State<ShimmerSweep>
   }
 }
 
-/// Clean unboxed skeleton placeholder matching Audenic's Music's AMOLED layout
+/// Clean unboxed skeleton placeholder matching Audenic Music's AMOLED layout
 /// with synchronized directional shimmer and subtle hairline dividers.
 class SkeletonList extends StatelessWidget {
   const SkeletonList({

@@ -225,7 +225,7 @@ class RadioNowPlayingSheet extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'AUDENIC ONLINE',
+                              'AUDENIC MUSIC ONLINE',
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,

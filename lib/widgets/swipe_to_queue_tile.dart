@@ -21,7 +21,7 @@ Future<void> queueTrackWithToast(
   }
 }
 
-/// Spotify-style bidirectional swipe-to-queue wrapper styled in Audenic's Music's
+/// Spotify-style bidirectional swipe-to-queue wrapper styled in Audenic Music's
 /// clean monochrome AMOLED theme. Swiping either left or right past the
 /// threshold arms the action with haptic feedback and smoothly springs back on
 /// release without removing the row from the list.

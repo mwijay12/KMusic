@@ -12,14 +12,24 @@ import 'package:xml/xml.dart';
 import '../models/audio_track.dart';
 import '../models/lyrics.dart';
 import 'embedded_lyrics.dart';
+import 'lyrics_fallback_service.dart';
 import 'storage_service.dart';
 
 class LyricsService {
-  LyricsService(this._storage, {http.Client? client})
-    : _client = DownloadClient(_storage.options, client ?? http.Client());
+  LyricsService(
+    this._storage, {
+    http.Client? client,
+    String? geniusProxyUrl,
+  }) : _client = DownloadClient(_storage.options, client ?? http.Client()) {
+    _fallbackService = LyricsFallbackService(
+      client: _client,
+      geniusProxyUrl: geniusProxyUrl,
+    );
+  }
 
   final StorageService _storage;
   final http.Client _client;
+  late final LyricsFallbackService _fallbackService;
 
   static const _headers = {'User-Agent': 'Audenic/1.0'};
 
@@ -122,6 +132,21 @@ class LyricsService {
     final ttmlCache = cacheFile('${track.id}.ttml');
     final lrcCache = cacheFile('${track.id}.lrc');
     final txtCache = cacheFile('${track.id}.txt');
+    final geniusLrcCache = cacheFile('${track.id}.genius.lrc');
+    final geniusTxtCache = cacheFile('${track.id}.genius.txt');
+    final ovhLrcCache = cacheFile('${track.id}.ovh.lrc');
+    final ovhTxtCache = cacheFile('${track.id}.ovh.txt');
+
+    Future<void> deleteFallbackCaches() async {
+      for (final file in [
+        geniusLrcCache,
+        geniusTxtCache,
+        ovhLrcCache,
+        ovhTxtCache,
+      ]) {
+        await _deleteIfExists(file);
+      }
+    }
 
     Future<LyricsDocument?> readCachedLyrics() async {
       if (await ttmlCache.exists()) {
@@ -142,6 +167,20 @@ class LyricsService {
           return parsed;
         }
       }
+      for (final entry in [
+        (file: geniusLrcCache, source: 'Genius'),
+        (file: ovhLrcCache, source: 'lyrics.ovh'),
+      ]) {
+        if (!await entry.file.exists()) continue;
+        final parsed = parseLrc(
+          await entry.file.readAsString(),
+          source: entry.source,
+        );
+        if (parsed != null) {
+          _storage.touchDownload(entry.file.path);
+          return parsed;
+        }
+      }
       if (await txtCache.exists()) {
         final parsed = parsePlainText(
           await txtCache.readAsString(),
@@ -149,6 +188,20 @@ class LyricsService {
         );
         if (parsed != null) {
           _storage.touchDownload(txtCache.path);
+          return parsed;
+        }
+      }
+      for (final entry in [
+        (file: geniusTxtCache, source: 'Genius'),
+        (file: ovhTxtCache, source: 'lyrics.ovh'),
+      ]) {
+        if (!await entry.file.exists()) continue;
+        final parsed = parsePlainText(
+          await entry.file.readAsString(),
+          source: entry.source,
+        );
+        if (parsed != null) {
+          _storage.touchDownload(entry.file.path);
           return parsed;
         }
       }
@@ -164,6 +217,7 @@ class LyricsService {
       await _deleteIfExists(ttmlCache);
       await _deleteIfExists(lrcCache);
       await _deleteIfExists(txtCache);
+      await deleteFallbackCaches();
     }
 
     // 5. Online fetch (only when no local/cached lyrics exist, or on explicit
@@ -187,6 +241,7 @@ class LyricsService {
             await _storage.saveDownloadedLyrics(ttmlCache, ttml);
             await _deleteIfExists(lrcCache);
             await _deleteIfExists(txtCache);
+            await deleteFallbackCaches();
             return (document: parsed, contacted: true);
           }
           mismatchedTtmlFallback = parsed;
@@ -206,10 +261,44 @@ class LyricsService {
           if (!_storage.isCategoryDisabled(MediaCacheCategory.lyrics)) {
             await _deleteIfExists(ttmlCache);
             await _deleteIfExists(txtCache);
+            await deleteFallbackCaches();
           }
           return (document: fetched, contacted: true);
         }
         plainFallback ??= fetched;
+      }
+    }
+
+    // Auxiliary providers run together, never sequentially. Synced output
+    // wins; otherwise use the first valid plain-text result when no better
+    // embedded/LRCLIB plain fallback is available.
+    if (allowOnline) {
+      final responses = await _fallbackService.fetch(track);
+      for (final response in responses) {
+        contacted = contacted || response.contacted;
+      }
+      for (final response in responses.where((item) => item.looksSynced)) {
+        final parsed = await _cacheFallbackResponse(
+          track.id,
+          cacheDir,
+          response,
+        );
+        if (parsed != null && parsed.isSynced) {
+          return (document: parsed, contacted: true);
+        }
+      }
+      if (plainFallback == null && mismatchedTtmlFallback == null) {
+        for (final response in responses) {
+          if (response.raw == null) continue;
+          final parsed = await _cacheFallbackResponse(
+            track.id,
+            cacheDir,
+            response,
+          );
+          if (parsed != null) {
+            return (document: parsed, contacted: true);
+          }
+        }
       }
     }
 
@@ -221,6 +310,7 @@ class LyricsService {
         if (!_storage.isCategoryDisabled(MediaCacheCategory.lyrics)) {
           await _deleteIfExists(lrcCache);
           await _deleteIfExists(txtCache);
+          await deleteFallbackCaches();
         }
       }
       return (document: mismatchedTtmlFallback, contacted: true);
@@ -257,6 +347,7 @@ class LyricsService {
         }
         if (matchedExt == null) continue;
         var stem = name.substring(0, name.length - matchedExt.length);
+        stem = stem.replaceFirst(RegExp(r'\.(genius|ovh)$'), '');
         if (stem.endsWith('.user')) {
           stem = stem.substring(0, stem.length - '.user'.length);
         }
@@ -444,6 +535,15 @@ class LyricsService {
       if (await f.exists()) {
         return f.readAsString();
       }
+    }
+    for (final name in const [
+      'genius.lrc',
+      'genius.txt',
+      'ovh.lrc',
+      'ovh.txt',
+    ]) {
+      final f = cacheFile('${track.id}.$name');
+      if (await f.exists()) return f.readAsString();
     }
 
     // Format currently displayed lyrics as line-synced LRC or plain text.
@@ -787,6 +887,43 @@ class LyricsService {
       }
     }
     return best;
+  }
+
+  Future<LyricsDocument?> _cacheFallbackResponse(
+    String trackId,
+    Directory cacheDir,
+    LyricsFallbackResponse response,
+  ) async {
+    final raw = response.raw?.trim();
+    if (raw == null || raw.isEmpty) return null;
+    final parsed = parseAuto(raw, source: response.source);
+    if (parsed == null) return null;
+
+    final provider = response.source.toLowerCase().contains('genius')
+        ? 'genius'
+        : 'ovh';
+    final extension = parsed.isSynced ? 'lrc' : 'txt';
+    final target = File(
+      p.join(cacheDir.path, '$trackId.$provider.$extension'),
+    );
+
+    if (parsed.isSynced &&
+        !_storage.isCategoryDisabled(MediaCacheCategory.lyrics)) {
+      // A newly discovered synced source supersedes older plain caches.
+      for (final file in [
+        File(p.join(cacheDir.path, '$trackId.ttml')),
+        File(p.join(cacheDir.path, '$trackId.lrc')),
+        File(p.join(cacheDir.path, '$trackId.txt')),
+        File(p.join(cacheDir.path, '$trackId.genius.lrc')),
+        File(p.join(cacheDir.path, '$trackId.genius.txt')),
+        File(p.join(cacheDir.path, '$trackId.ovh.lrc')),
+        File(p.join(cacheDir.path, '$trackId.ovh.txt')),
+      ]) {
+        if (file.path != target.path) await _deleteIfExists(file);
+      }
+    }
+    await _storage.saveDownloadedLyrics(target, raw);
+    return parsed;
   }
 
   Future<LyricsDocument?> _handleLrclibJson(

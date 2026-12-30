@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 
 import 'theme/app_tokens.dart';
 
-/// Audenic — premium local music & live online radio.
-const appName = 'Audenic';
+/// Audenic Music — premium local music, live radio and vertical videos.
+const appName = 'Audenic Music';
 const appTagline = 'Sound, elevated.';
+const creatorName = 'MWIJAY DAVIE';
+const creatorPhone = '0620641695';
+const creatorWebsite = 'https://altra.tanzaniareach.com/';
 
 /// Wordmark used across the app: a gold "A" sound-wave glyph followed by the
-/// tracked AUDENIC lettering.
+/// tracked AUDENIC MUSIC lettering.
 class AppWordmark extends StatelessWidget {
   const AppWordmark({
     super.key,
@@ -49,9 +52,9 @@ class AppWordmark extends StatelessWidget {
               ),
             ),
             TextSpan(
-              text: 'UDENIC',
+              text: 'UDENIC MUSIC',
               style: TextStyle(
-                letterSpacing: em >= 20 ? 1.4 : 0.9,
+                letterSpacing: em >= 20 ? 1.1 : 0.65,
                 fontWeight: FontWeight.w700,
               ),
             ),

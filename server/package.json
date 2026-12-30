@@ -1,0 +1,13 @@
+{
+  "name": "audenic-lyrics-proxy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node lyrics_proxy.mjs",
+    "test": "node --test lyrics_proxy.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

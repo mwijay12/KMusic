@@ -31,6 +31,7 @@ import '../services/library_scanner.dart';
 import '../services/lyrics_service.dart';
 import '../services/storage_service.dart';
 import '../theme/app_tokens.dart';
+import 'shorts_controller.dart';
 import '../widgets/animated_artwork_canvas.dart';
 import '../widgets/synced_lyrics_view.dart';
 
@@ -66,6 +67,7 @@ class MusicController extends ChangeNotifier {
     LyricsService? lyricsService,
     ArtworkPaletteService? paletteService,
     CatalogScanService? catalogScanService,
+    ShortsController? shortsController,
     Duration lyricsAutoDownloadDelay = const Duration(milliseconds: 120),
     Duration? startupScanDelay,
   }) : _lyricsService = lyricsService ?? LyricsService(_storage),
@@ -78,6 +80,9 @@ class MusicController extends ChangeNotifier {
            (Platform.isAndroid
                ? const Duration(milliseconds: 1200)
                : Duration.zero) {
+    _shortsController =
+        shortsController ??
+        ShortsController(storage: _storage, scanner: _scanner);
     _storage.activePathsProvider = () => {
       ...AnimatedCanvasCache.protectedPaths,
       ?_tallCanvasPath,
@@ -95,6 +100,13 @@ class MusicController extends ChangeNotifier {
   /// Called whenever local library playback starts or resumes, so online
   /// radio can stop cleanly and the two never play over each other.
   VoidCallback? onLocalPlaybackStarted;
+  VoidCallback? onShortsPlaybackStarted;
+
+  /// Unmuting a Reel deliberately pauses audio/radio so the two never overlap.
+  Future<void> pauseForShorts() async {
+    onShortsPlaybackStarted?.call();
+    await pauseLocalPlayback();
+  }
 
   Future<void> pauseLocalPlayback() async {
     if (!_audioHandler.isPlaybackRunning) return;
@@ -117,6 +129,7 @@ class MusicController extends ChangeNotifier {
     if (active != null) await active;
   }
   PlayerOptions get options => _storage.options;
+  ShortsController get shorts => _shortsController;
   List<AudioTrack> _filteredOut = [];
   List<AudioTrack> get _indexedTracks => [..._tracks, ..._filteredOut];
 
@@ -324,6 +337,7 @@ class MusicController extends ChangeNotifier {
   }
 
   final LibraryScanner _scanner;
+  late final ShortsController _shortsController;
   final AudenicAudioHandler _audioHandler;
   final LyricsService _lyricsService;
   final ArtworkPaletteService _paletteService;
@@ -2232,6 +2246,7 @@ class MusicController extends ChangeNotifier {
       _eqBands = _storage.loadEqBands();
 
       await _catalogScanService.loadCache();
+      await _shortsController.initialize();
       _audioHandler.configureOutput(options);
       await options.monitor(_networkChanged);
       _applyFilters(await _storage.loadTracks());
@@ -7351,6 +7366,7 @@ class MusicController extends ChangeNotifier {
     }
     positionNotifier.dispose();
     durationNotifier.dispose();
+    _shortsController.dispose();
     super.dispose();
   }
 }
