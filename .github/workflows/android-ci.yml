@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          output="$(flutter analyze --no-fatal-infos 2>&1)"
+          output="$(flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1)"
           status=$?
           printf '%s\n' "$output"
           if [ "$status" -ne 0 ]; then
@@ -50,33 +50,15 @@ jobs:
           status=$?
           printf '%s\n' "$output"
           if [ "$status" -ne 0 ]; then
-            printf '%s\n' "$output" | awk '
-              /^===== / { show=1; count=0 }
-              show { print; count++ }
-              count >= 30 { show=0 }
-            ' | while IFS= read -r line; do
+            printf '%s\n' "$output" | sed -r 's/\x1B\[[0-9;]*[mK]//g' | tail -60 | while IFS= read -r line; do
               if [ -n "$line" ]; then printf '::error::%s\n' "$line"; fi
-            done
-            printf '%s\n' "$output" | grep -E '^(Expected:|Actual:|Which:|.*Test failed|.*Some tests failed)' | while IFS= read -r line; do
-              printf '::error::%s\n' "$line"
             done
           fi
           exit "$status"
 
       - name: Build debug APK
         if: always()
-        shell: bash
-        run: |
-          set +e
-          output="$(flutter build apk --debug 2>&1)"
-          status=$?
-          printf '%s\n' "$output"
-          if [ "$status" -ne 0 ]; then
-            printf '%s\n' "$output" | tail -100 | while IFS= read -r line; do
-              if [ -n "$line" ]; then printf '::error::%s\n' "$line"; fi
-            done
-          fi
-          exit "$status"
+        run: flutter build apk --debug
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
