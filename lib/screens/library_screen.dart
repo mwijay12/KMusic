@@ -432,14 +432,12 @@ class LibraryScreenState extends State<LibraryScreen> {
                 ],
               ),
             ),
-            SizedBox(
-              height: 30 + MediaQuery.textScalerOf(context).scale(14) * 1.4,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: _LibraryTab.values.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 8),
-                itemBuilder: (_, idx) {
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Wrap(
+                spacing: 2,
+                runSpacing: 2,
+                children: List.generate(_LibraryTab.values.length, (idx) {
                   final t = _LibraryTab.values[idx];
                   final active = _tab == t;
                   return Semantics(
@@ -456,29 +454,32 @@ class LibraryScreenState extends State<LibraryScreen> {
                         }
                       },
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 5,
+                          vertical: 2,
+                        ),
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 6),
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 if (t == _LibraryTab.shorts) ...[
                                   SizedBox(
-                                    width: 17,
-                                    height: 17,
+                                    width: 15,
+                                    height: 15,
                                     child: Image.asset(
                                       'assets/audenic_mark.png',
                                       fit: BoxFit.contain,
                                     ),
                                   ),
-                                  const SizedBox(width: 5),
+                                  const SizedBox(width: 4),
                                 ],
                                 Text(
                                   t.label,
                                   style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                     color: active
                                         ? p.textPrimary
@@ -487,7 +488,7 @@ class LibraryScreenState extends State<LibraryScreen> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 4),
                             Container(
                               width: active ? 24 : 0,
                               height: 2,
@@ -498,7 +499,7 @@ class LibraryScreenState extends State<LibraryScreen> {
                       ),
                     ),
                   );
-                },
+                }),
               ),
             ),
             const SizedBox(height: 10),
