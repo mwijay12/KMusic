@@ -93,10 +93,11 @@ class VideoShortScanner {
     // Include mounted removable volumes when their video folders are visible.
     try {
       final external = await getExternalStorageDirectories();
-      for (final dir in (external ?? const <String>[]).whereType<String>()) {
-        final androidIndex = dir.indexOf('/Android/');
+      for (final dir in external ?? const <Directory>[]) {
+        final path = dir.path;
+        final androidIndex = path.indexOf('/Android/');
         if (androidIndex <= 0) continue;
-        final volumeRoot = dir.substring(0, androidIndex);
+        final volumeRoot = path.substring(0, androidIndex);
         for (final subdir in _defaultVideoSubdirs) {
           final candidate = '$volumeRoot/$subdir';
           if (await Directory(candidate).exists()) {
